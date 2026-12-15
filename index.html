@@ -4,35 +4,34 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ТИХИЙ ГОРИЗОНТ — Малолюдные и безопасные путешествия</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root {
 --bg: #FAF8F5;
 --surface: #FFFFFF;
 --surface-alt: #EFECE6;
 --ink: #1C2420;
---muted: #5C6660;
+--muted: #5A645E;
 --primary: #1A362D;
 --primary-hover: #274D41;
 --accent: #C46D53;
+--accent-soft: #F5E6E0;
 --border: #E2DDD5;
---radius: 14px;
---shadow: 0 8px 28px rgba(26, 54, 45, 0.07);
+--radius: 16px;
+--shadow: 0 10px 30px rgba(26, 54, 45, 0.07);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
 background: var(--bg);
 color: var(--ink);
 line-height: 1.65;
 }
 
 h1, h2, h3, .brand-title {
-font-family: 'Playfair Display', Georgia, serif;
-font-weight: 600;
+font-family: Georgia, "Times New Roman", serif;
+font-weight: 700;
 line-height: 1.22;
 }
 
@@ -50,7 +49,7 @@ position: sticky;
 top: 0;
 z-index: 40;
 background: rgba(250, 248, 245, 0.96);
-backdrop-filter: blur(10px);
+backdrop-filter: blur(8px);
 border-bottom: 1px solid var(--border);
 }
 
@@ -69,7 +68,7 @@ flex-direction: column;
 text-decoration: none;
 color: var(--primary);
 }
-.brand-title { font-size: 1.35rem; letter-spacing: 0.02em; }
+.brand-title { font-size: 1.35rem; letter-spacing: 0.03em; }
 .brand-sub { font-size: 0.76rem; color: var(--muted); }
 
 .nav-links {
@@ -78,76 +77,221 @@ gap: 8px;
 flex-wrap: wrap;
 }
 
-.nav-link {
-text-decoration: none;
+.nav-btn {
+appearance: none;
 border: 1px solid var(--border);
 background: var(--surface);
 color: var(--ink);
-padding: 7px 13px;
+padding: 8px 14px;
 border-radius: 999px;
 font-size: 0.84rem;
-font-weight: 500;
+font-weight: 600;
+cursor: pointer;
 transition: 0.18s ease;
 }
-.nav-link:hover { border-color: var(--primary); color: var(--primary); }
-.nav-link.active {
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+.nav-btn.active {
 background: var(--primary);
 border-color: var(--primary);
 color: #FFFFFF;
 }
 
-/* Views */
 .view-hidden { display: none !important; }
 
-/* Home Hero */
-.hero {
-padding: 40px 0 28px;
-border-bottom: 1px solid var(--border);
-}
-.hero-badge {
-display: inline-block;
-background: var(--surface-alt);
-color: var(--primary);
-font-size: 0.8rem;
-font-weight: 600;
-padding: 6px 12px;
-border-radius: 999px;
-margin-bottom: 12px;
-}
-.hero h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); color: var(--primary); margin-bottom: 12px; }
-.hero p { max-width: 720px; color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
-
-.btn-primary, .btn-secondary {
-border-radius: 10px;
-padding: 10px 18px;
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-accent {
+appearance: none;
+border-radius: 11px;
+padding: 11px 18px;
 font-size: 0.9rem;
 font-weight: 600;
 cursor: pointer;
 text-decoration: none;
 display: inline-flex;
 align-items: center;
+justify-content: center;
 gap: 8px;
 border: none;
+transition: 0.18s ease;
 }
-.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary { background: var(--primary); color: #FFFFFF; }
 .btn-primary:hover { background: var(--primary-hover); }
+.btn-accent { background: var(--accent); color: #FFFFFF; }
+.btn-accent:hover { opacity: 0.92; }
 .btn-secondary { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
-.btn-secondary:hover { border-color: var(--primary); }
+.btn-secondary:hover { border-color: var(--primary); background: var(--surface-alt); }
 
-/* Search & Section Header */
+/* Hero */
+.hero {
+padding: 36px 0 32px;
+border-bottom: 1px solid var(--border);
+}
+.hero-grid {
+display: grid;
+grid-template-columns: 1.2fr 0.95fr;
+gap: 28px;
+align-items: center;
+}
+@media (max-width: 840px) {
+.hero-grid { grid-template-columns: 1fr; }
+}
+.hero-badge {
+display: inline-block;
+background: var(--accent-soft);
+color: var(--accent);
+font-size: 0.8rem;
+font-weight: 700;
+padding: 6px 13px;
+border-radius: 999px;
+margin-bottom: 14px;
+}
+.hero h1 {
+font-size: clamp(1.9rem, 4vw, 2.95rem);
+color: var(--primary);
+margin-bottom: 14px;
+}
+.hero p {
+color: var(--muted);
+font-size: 1.02rem;
+margin-bottom: 20px;
+max-width: 620px;
+}
+.hero-actions {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 22px;
+}
+.hero-metrics {
+display: flex;
+gap: 18px;
+flex-wrap: wrap;
+padding-top: 16px;
+border-top: 1px solid var(--border);
+}
+.metric-item strong {
+display: block;
+font-size: 1.15rem;
+color: var(--primary);
+}
+.metric-item span {
+font-size: 0.8rem;
+color: var(--muted);
+}
+
+.hero-art-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 14px;
+box-shadow: var(--shadow);
+}
+.hero-art-card svg {
+width: 100%;
+height: auto;
+display: block;
+border-radius: 12px;
+}
+.hero-art-caption {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 10px;
+font-size: 0.82rem;
+color: var(--muted);
+}
+
+/* Section Rubrics Showcase */
+.rubrics-block {
+padding: 30px 0 10px;
+}
+.rubrics-title {
+font-size: 1.35rem;
+color: var(--primary);
+margin-bottom: 14px;
+}
+.rubrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+gap: 12px;
+}
+.rubric-card {
+appearance: none;
+text-align: left;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 15px;
+cursor: pointer;
+transition: 0.18s ease;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.rubric-card:hover {
+border-color: var(--primary);
+transform: translateY(-2px);
+box-shadow: var(--shadow);
+}
+.rubric-card.active {
+background: var(--primary);
+border-color: var(--primary);
+color: #FFFFFF;
+}
+.rubric-card.active .rubric-desc { color: #DCE5E1; }
+.rubric-count {
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+color: var(--accent);
+}
+.rubric-card.active .rubric-count { color: #F5C2B2; }
+.rubric-name {
+font-weight: 700;
+font-size: 0.98rem;
+}
+.rubric-desc {
+font-size: 0.82rem;
+color: var(--muted);
+}
+
+/* Mood Filter & Search */
 .toolbar {
-padding: 22px 0 18px;
+padding: 24px 0 18px;
 display: flex;
 gap: 12px;
 flex-wrap: wrap;
 align-items: center;
 justify-content: space-between;
 }
+.mood-pills {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+.mood-pill {
+appearance: none;
+border: 1px solid var(--border);
+background: var(--surface);
+color: var(--ink);
+padding: 8px 13px;
+border-radius: 999px;
+font-size: 0.83rem;
+font-weight: 600;
+cursor: pointer;
+}
+.mood-pill.active {
+background: var(--accent);
+border-color: var(--accent);
+color: #FFFFFF;
+}
+
 .search-wrap {
 display: flex;
 gap: 8px;
-flex: 1 1 280px;
-max-width: 440px;
+flex: 1 1 260px;
+max-width: 400px;
 }
 .search-input {
 width: 100%;
@@ -164,14 +308,19 @@ border: 1px solid var(--border);
 border-radius: var(--radius);
 padding: 18px 22px;
 margin-bottom: 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+flex-wrap: wrap;
 }
-.section-banner h2 { font-size: 1.45rem; color: var(--primary); margin-bottom: 4px; }
+.section-banner h2 { font-size: 1.42rem; color: var(--primary); margin-bottom: 4px; }
 .section-banner p { color: var(--muted); font-size: 0.92rem; }
 
 /* Cards Grid */
 .articles-grid {
 display: grid;
-grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
 gap: 22px;
 margin-bottom: 48px;
 }
@@ -185,17 +334,15 @@ box-shadow: var(--shadow);
 display: flex;
 flex-direction: column;
 }
-.card-link-cover {
-display: block;
+.card-art {
 position: relative;
-height: 190px;
+cursor: pointer;
 background: var(--surface-alt);
-text-decoration: none;
+border-bottom: 1px solid var(--border);
 }
-.card-link-cover img {
+.card-art svg {
 width: 100%;
-height: 100%;
-object-fit: cover;
+height: 175px;
 display: block;
 }
 .card-tag {
@@ -203,8 +350,9 @@ position: absolute;
 top: 12px;
 left: 12px;
 background: rgba(26, 54, 45, 0.92);
-color: #fff;
-font-size: 0.75rem;
+color: #FFFFFF;
+font-size: 0.74rem;
+font-weight: 600;
 padding: 4px 10px;
 border-radius: 999px;
 }
@@ -215,13 +363,18 @@ flex-direction: column;
 flex: 1;
 gap: 10px;
 }
-.card-meta { font-size: 0.8rem; color: var(--muted); }
-.card-title-link {
-text-decoration: none;
+.card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.card-title-btn {
+appearance: none;
+background: none;
+border: none;
+padding: 0;
+text-align: left;
+cursor: pointer;
 color: var(--primary);
 }
-.card-title-link:hover { text-decoration: underline; }
-.card-title { font-size: 1.22rem; }
+.card-title-btn:hover { text-decoration: underline; }
+.card-title { font-size: 1.2rem; }
 .card-excerpt { font-size: 0.92rem; color: var(--muted); flex: 1; }
 .card-footer {
 display: flex;
@@ -229,12 +382,71 @@ justify-content: space-between;
 align-items: center;
 padding-top: 12px;
 border-top: 1px solid var(--border);
+gap: 10px;
 }
-.safety-badge { font-size: 0.82rem; font-weight: 600; color: var(--primary); }
+.safety-badge { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
+
+/* Interactive Tools */
+.tools-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 22px;
+margin-bottom: 52px;
+}
+.tool-box {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 24px;
+box-shadow: var(--shadow);
+}
+.tool-box h2 { font-size: 1.32rem; color: var(--primary); margin-bottom: 12px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.field select, .field input[type="number"] {
+width: 100%;
+padding: 10px 12px;
+border-radius: 9px;
+border: 1px solid var(--border);
+background: var(--bg);
+font-size: 0.94rem;
+}
+.budget-out {
+background: var(--surface-alt);
+padding: 12px 14px;
+border-radius: 10px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 12px;
+}
+
+.chk-row {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 8px 0;
+border-bottom: 1px solid var(--border);
+font-size: 0.92rem;
+cursor: pointer;
+}
+.chk-row input { width: 18px; height: 18px; accent-color: var(--primary); }
+.progress-track {
+height: 8px;
+background: var(--surface-alt);
+border-radius: 999px;
+overflow: hidden;
+margin: 10px 0;
+}
+.progress-fill {
+height: 100%;
+width: 0%;
+background: var(--primary);
+transition: width 0.25s ease;
+}
 
 /* Dedicated Article Page View */
 .article-page {
-padding: 32px 0 60px;
+padding: 30px 0 60px;
 max-width: 840px;
 margin: 0 auto;
 }
@@ -247,55 +459,62 @@ font-size: 0.86rem;
 color: var(--muted);
 margin-bottom: 18px;
 }
-.breadcrumbs a {
+.crumb-btn {
+appearance: none;
+background: none;
+border: none;
+padding: 0;
 color: var(--primary);
-text-decoration: none;
-font-weight: 600;
+font-weight: 700;
+cursor: pointer;
+font-size: 0.88rem;
 }
-.breadcrumbs a:hover { text-decoration: underline; }
+.crumb-btn:hover { text-decoration: underline; }
 
-.article-header {
-margin-bottom: 24px;
-}
+.article-header { margin-bottom: 20px; }
 .article-section-pill {
 display: inline-block;
-background: var(--surface-alt);
-color: var(--primary);
+background: var(--accent-soft);
+color: var(--accent);
 font-size: 0.8rem;
-font-weight: 600;
+font-weight: 700;
 padding: 5px 12px;
 border-radius: 999px;
 margin-bottom: 12px;
 }
 .article-header h1 {
-font-size: clamp(1.8rem, 3.8vw, 2.65rem);
+font-size: clamp(1.8rem, 3.8vw, 2.6rem);
 color: var(--primary);
 margin-bottom: 12px;
 }
 .article-stats {
 display: flex;
-gap: 14px;
+gap: 16px;
 flex-wrap: wrap;
 font-size: 0.88rem;
 color: var(--muted);
-padding-bottom: 16px;
+padding-bottom: 14px;
 border-bottom: 1px solid var(--border);
 }
 
-.article-hero-img {
-width: 100%;
-max-height: 360px;
-object-fit: cover;
+.article-hero-art {
 border-radius: var(--radius);
+overflow: hidden;
+border: 1px solid var(--border);
 margin-bottom: 24px;
-background: var(--surface-alt);
+box-shadow: var(--shadow);
+}
+.article-hero-art svg {
+width: 100%;
+max-height: 310px;
+display: block;
 }
 
 .article-content {
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: var(--radius);
-padding: 28px;
+padding: 26px;
 box-shadow: var(--shadow);
 }
 .article-content p {
@@ -312,25 +531,24 @@ margin: 22px 0;
 }
 .article-tip strong { color: var(--primary); display: block; margin-bottom: 4px; }
 
-.article-gallery {
+.art-sketches {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-gap: 16px;
-margin-top: 24px;
+gap: 14px;
+margin-top: 22px;
 }
-.article-gallery figure {
+.sketch-card {
 background: var(--bg);
 border: 1px solid var(--border);
 border-radius: 12px;
 overflow: hidden;
 }
-.article-gallery img {
+.sketch-card svg {
 width: 100%;
-height: 165px;
-object-fit: cover;
+height: 130px;
 display: block;
 }
-.article-gallery figcaption {
+.sketch-caption {
 padding: 10px 12px;
 font-size: 0.82rem;
 color: var(--muted);
@@ -342,41 +560,9 @@ justify-content: space-between;
 align-items: center;
 gap: 12px;
 flex-wrap: wrap;
-margin-top: 28px;
+margin-top: 26px;
 padding-top: 20px;
 border-top: 1px solid var(--border);
-}
-
-/* Budget Calculator on Home */
-.budget-box {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 24px;
-margin-bottom: 48px;
-box-shadow: var(--shadow);
-}
-.budget-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-gap: 16px;
-margin-top: 14px;
-align-items: end;
-}
-.budget-grid label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
-.budget-grid select, .budget-grid input {
-width: 100%;
-padding: 10px 12px;
-border-radius: 8px;
-border: 1px solid var(--border);
-background: var(--bg);
-}
-.budget-out {
-background: var(--surface-alt);
-padding: 11px 14px;
-border-radius: 8px;
-font-weight: 600;
-color: var(--primary);
 }
 
 footer {
@@ -397,52 +583,887 @@ gap: 12px;
 <body>
 <header>
 <div class="container header-inner">
-<a href="#home" class="brand">
+<a href="#home" class="brand" id="brandLink">
 <span class="brand-title">ТИХИЙ ГОРИЗОНТ</span>
-<span class="brand-sub">Малолюдные и безопасные путешествия</span>
+<span class="brand-sub">Путеводитель по спокойным и безопасным местам</span>
 </a>
 <nav class="nav-links" aria-label="Разделы сайта" id="topNav">
-<a href="#home" class="nav-link active" data-sec="all">Все статьи (13)</a>
-<a href="#section-2026" class="nav-link" data-sec="2026">Открытие 2026</a>
-<a href="#section-2027" class="nav-link" data-sec="2027">Места 2027</a>
-<a href="#section-city" class="nav-link" data-sec="city">Городской туризм</a>
-<a href="#section-beach" class="nav-link" data-sec="beach">Пляжный туризм</a>
-<a href="#section-budget" class="nav-link" data-sec="budget">Бюджет из РФ</a>
+<button type="button" class="nav-btn active" data-sec="all">Все статьи (13)</button>
+<button type="button" class="nav-btn" data-sec="2026">Открытие 2026</button>
+<button type="button" class="nav-btn" data-sec="2027">Места 2027</button>
+<button type="button" class="nav-btn" data-sec="city">Городской</button>
+<button type="button" class="nav-btn" data-sec="beach">Пляжный</button>
+<button type="button" class="nav-btn" data-sec="budget">Бюджет из РФ</button>
 </nav>
 </div>
 </header>
 
-<!-- СТРАНИЦА КАТАЛОГА И РАЗДЕЛОВ -->
+<!-- СТАРТОВАЯ СТРАНИЦА И КАТАЛОГ -->
 <main id="catalogView" class="container">
 <section class="hero">
-<span class="hero-badge">Многостраничный путеводитель • Спокойные маршруты • Высокая безопасность</span>
-<h1>Направления, где туризм только набирает силу</h1>
-<p>Выберите раздел в меню или нажмите на любую карточку — каждая статья открывается на отдельной странице с подробным разбором маршрута, фотографиями и практическими советами.</p>
-<a href="#article-1" class="btn-primary">Открыть первую статью</a>
+<div class="hero-grid">
+<div>
+<span class="hero-badge">Без толп • Растущие направления • Индекс безопасности 9.0+</span>
+<h1>Откройте места, где путешествие остаётся тихим</h1>
+<p>Авторский гид по направлениям, где туризм только набирает силу: горные тропы, спокойные побережья, уютные города и понятные бюджетные маршруты из России.</p>
+<div class="hero-actions">
+<button type="button" class="btn-primary" id="startReadingBtn">Начать с первой статьи</button>
+<button type="button" class="btn-accent" id="randomArticleBtn">Случайный маршрут</button>
+<button type="button" class="btn-secondary" id="toToolsBtn">Калькулятор поездки</button>
+</div>
+<div class="hero-metrics">
+<div class="metric-item"><strong>13 маршрутов</strong><span>проверенные локации</span></div>
+<div class="metric-item"><strong>5 рубрик</strong><span>от гор до бюджета из РФ</span></div>
+<div class="metric-item"><strong>Мгновенная загрузка</strong><span>без тяжёлых фото</span></div>
+</div>
+</div>
+
+<div class="hero-art-card" aria-hidden="true">
+<svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#E7EFEA" />
+<stop offset="100%" stop-color="#FAF4EC" />
+</linearGradient>
+</defs>
+<rect width="560" height="340" fill="url(#skyGrad)" />
+<circle cx="435" cy="82" r="36" fill="#E8A48C" opacity="0.85" />
+<path d="M0 225 L125 118 L240 205 L355 96 L485 210 L560 165 L560 340 L0 340 Z" fill="#466B5E" />
+<path d="M0 245 L165 155 L295 235 L430 148 L560 232 L560 340 L0 340 Z" fill="#274D41" />
+<path d="M0 278 Q180 250 360 282 T560 270 L560 340 L0 340 Z" fill="#1A362D" />
+<path d="M210 340 Q255 292 238 262 T275 212" fill="none" stroke="#FAF8F5" stroke-width="4" stroke-dasharray="8 6" opacity="0.8" />
+</svg>
+<div class="hero-art-caption">
+<span>Маршрут без перегруженных курортов</span>
+<strong>Сезон 2026–2027</strong>
+</div>
+</div>
+</div>
 </section>
 
-<section class="toolbar">
-<div class="search-wrap">
-<input type="search" id="searchInput" class="search-input" placeholder="Поиск по стране, городу или названию..." />
-<a href="#home" class="btn-secondary" id="clearSearchLink">Сбросить</a>
+<!-- ВИТРИНА 5 РУБРИК -->
+<section class="rubrics-block">
+<h2 class="rubrics-title">Выберите направление по рубрике</h2>
+<div class="rubrics-grid" id="rubricsGrid">
+<button type="button" class="rubric-card" data-sec="2026">
+<span class="rubric-count">3 статьи</span>
+<span class="rubric-name">Открытие 2026 года</span>
+<span class="rubric-desc">Сванетия, Тропа Пекое и тихий остров Алоннисос</span>
+</button>
+<button type="button" class="rubric-card" data-sec="2027">
+<span class="rubric-count">3 статьи</span>
+<span class="rubric-name">Места 2027 года</span>
+<span class="rubric-desc">Лиепая, Пунта-дель-Дьябло и зелёный север Иордании</span>
+</button>
+<button type="button" class="rubric-card" data-sec="city">
+<span class="rubric-count">3 статьи</span>
+<span class="rubric-name">Городской туризм</span>
+<span class="rubric-desc">Колония, Уайтхорс и неспешные парки Чэнду</span>
+</button>
+<button type="button" class="rubric-card" data-sec="beach">
+<span class="rubric-count">3 статьи</span>
+<span class="rubric-name">Пляжный туризм</span>
+<span class="rubric-desc">Бэйдайхэ, полуостров Сон Тра и дюны Рочи</span>
+</button>
+<button type="button" class="rubric-card" data-sec="budget">
+<span class="rubric-count">Большой гид</span>
+<span class="rubric-name">Бюджетный туризм из РФ</span>
+<span class="rubric-desc">Страны, стыковки, жильё и экономия в поездке</span>
+</button>
 </div>
-<a href="#budgetCalc" class="btn-secondary">Калькулятор бюджета из РФ</a>
+</section>
+
+<!-- ФИЛЬТРЫ ПО НАСТРОЕНИЮ И ПОИСК -->
+<section class="toolbar" aria-label="Фильтры и поиск">
+<div class="mood-pills" id="moodFilters">
+<button type="button" class="mood-pill active" data-mood="all">Все форматы</button>
+<button type="button" class="mood-pill" data-mood="mountains">Горы и природа</button>
+<button type="button" class="mood-pill" data-mood="sea">Море и берег</button>
+<button type="button" class="mood-pill" data-mood="city">Прогулки по городу</button>
+<button type="button" class="mood-pill" data-mood="budget">Бюджетно</button>
+</div>
+<div class="search-wrap">
+<input type="search" id="searchInput" class="search-input" placeholder="Поиск по стране или городу..." />
+<button type="button" class="btn-secondary" id="resetFiltersBtn">Сбросить</button>
+</div>
 </section>
 
 <section class="section-banner">
+<div>
 <h2 id="bannerTitle">Все материалы журнала (13)</h2>
-<p id="bannerDesc">Полный каталог статей по пяти направлениям.</p>
+<p id="bannerDesc">Нажмите на любую карточку, чтобы открыть отдельную страницу статьи.</p>
+</div>
+<button type="button" class="btn-secondary" id="showAllBtn">Показать все 13</button>
 </section>
 
 <section class="articles-grid" id="articlesGrid"></section>
 
-<section class="budget-box" id="budgetCalc">
-<h2 style="font-size:1.35rem;color:var(--primary);">Быстрый расчёт поездки из России</h2>
-<div class="budget-grid">
-<div>
-<label for="destSelect">Направление</label>
+<!-- ИНТЕРАКТИВНЫЕ ИНСТРУМЕНТЫ -->
+<section class="tools-grid" id="toolsSection">
+<div class="tool-box">
+<h2>Калькулятор бюджета из России</h2>
+<div class="field">
+<label for="destSelect">Направление поездки</label>
 <select id="destSelect">
 <option value="4500" data-flight="24000">Узбекистан (Ташкент / Самарканд)</option>
 <option value="5200" data-flight="32000">Грузия / Армения</option>
 <option value="6100" data-flight="52000">Вьетнам (Дананг / Сон Тра)</option>
-<option value="6400" data
+<option value="6400" data-flight="48000">Китай (Чэнду / Бэйдайхэ)</option>
+</select>
+</div>
+<div class="field">
+<label for="daysInput">Длительность поездки (дней)</label>
+<input type="number" id="daysInput" min="3" max="30" value="7" />
+</div>
+<div class="budget-out" id="budgetOut">Итого: ~55 500 ₽</div>
+<button type="button" class="btn-secondary" id="resetCalcBtn">Сбросить расчёт</button>
+</div>
+
+<div class="tool-box">
+<h2>Чек-лист спокойного путешественника</h2>
+<div class="progress-track">
+<div class="progress-fill" id="chkProgress"></div>
+</div>
+<p id="chkStatus" style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">Готово 0 из 5 пунктов</p>
+<div id="chkList">
+<label class="chk-row"><input type="checkbox" class="chk-box" /> Проверить правила въезда и страховку</label>
+<label class="chk-row"><input type="checkbox" class="chk-box" /> Скачать офлайн-карты региона</label>
+<label class="chk-row"><input type="checkbox" class="chk-box" /> Подготовить наличные и резервную оплату</label>
+<label class="chk-row"><input type="checkbox" class="chk-box" /> Выбрать утренние часы для популярных точек</label>
+<label class="chk-row"><input type="checkbox" class="chk-box" /> Сохранить адреса жилья и трансферов</label>
+</div>
+<button type="button" class="btn-secondary" id="resetChkBtn" style="margin-top:12px;">Очистить список</button>
+</div>
+</section>
+</main>
+
+<!-- ОТДЕЛЬНАЯ СТРАНИЦА СТАТЬИ -->
+<main id="articleView" class="container view-hidden">
+<article class="article-page">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<button type="button" class="crumb-btn" id="crumbHomeBtn">← На стартовую</button>
+<span>/</span>
+<button type="button" class="crumb-btn" id="crumbSecBtn">Раздел</button>
+<span>/</span>
+<span id="crumbCurrent">Статья</span>
+</nav>
+
+<div class="article-header">
+<span class="article-section-pill" id="artSectionPill">Раздел</span>
+<h1 id="artTitle">Заголовок статьи</h1>
+<div class="article-stats" id="artStats"></div>
+</div>
+
+<div class="article-hero-art" id="artHeroIllustration"></div>
+
+<div class="article-content">
+<div id="artBody"></div>
+
+<div class="article-tip">
+<strong>Совет редакции</strong>
+<span id="artTipText"></span>
+</div>
+
+<h3 style="color:var(--primary);margin-top:20px;">Схематические карточки маршрута</h3>
+<div class="art-sketches" id="artSketches"></div>
+</div>
+
+<div class="article-bottom-nav">
+<button type="button" class="btn-secondary" id="prevArtBtn">← Предыдущая</button>
+<button type="button" class="btn-secondary" id="backCatalogBtn">Все статьи</button>
+<button type="button" class="btn-primary" id="nextArtBtn">Следующая →</button>
+</div>
+</article>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<span>ТИХИЙ ГОРИЗОНТ — лёгкий путеводитель без лишнего трафика</span>
+<button type="button" class="btn-secondary" id="scrollTopBtn">↑ Наверх</button>
+</div>
+</footer>
+
+<script>
+(function () {
+function getThemeSvg(theme, variant) {
+var v = variant || 1;
+if (theme === 'mountains') {
+var sunX = v === 1 ? 430 : (v === 2 ? 140 : 300);
+var sky = v === 2 ? '#EFE6DC' : '#E5EFEA';
+return (
+'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
+'<rect width="600" height="260" fill="' + sky + '"/>' +
+'<circle cx="' + sunX + '" cy="66" r="28" fill="#D98268" opacity="0.85"/>' +
+'<path d="M0 190 L140 85 L270 175 L410 72 L545 170 L600 135 L600 260 L0 260 Z" fill="#476D5F"/>' +
+'<path d="M0 215 L195 125 L335 205 L475 118 L600 198 L600 260 L0 260 Z" fill="#23483C"/>' +
+'<path d="M132 92 L140 85 L152 95 L142 98 Z M400 80 L410 72 L422 83 L411 85 Z" fill="#FAF8F5"/>' +
+'</svg>'
+);
+}
+if (theme === 'sea') {
+var sunPos = v === 1 ? 450 : (v === 2 ? 170 : 320);
+var skySea = v === 3 ? '#F4E5DC' : '#E3EEF2';
+return (
+'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
+'<rect width="600" height="260" fill="' + skySea + '"/>' +
+'<circle cx="' + sunPos + '" cy="68" r="26" fill="#E39774"/>' +
+'<path d="M0 145 Q150 132 300 145 T600 145 L600 260 L0 260 Z" fill="#2B5B6C"/>' +
+'<path d="M0 182 Q160 168 320 182 T600 182 L600 260 L0 260 Z" fill="#1F4654"/>' +
+'<path d="M0 218 Q220 202 420 220 T600 215 L600 260 L0 260 Z" fill="#E6D7C3"/>' +
+'<path d="M85 162 Q120 156 155 162 M340 168 Q380 162 420 168" stroke="#FAF8F5" stroke-width="3" fill="none" opacity="0.7"/>' +
+'</svg>'
+);
+}
+if (theme === 'city') {
+var accentBuild = v === 2 ? '#C46D53' : '#4E6E63';
+return (
+'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
+'<rect width="600" height="260" fill="#EFECE6"/>' +
+'<circle cx="470" cy="62" r="24" fill="#E39774" opacity="0.8"/>' +
+'<rect x="65" y="110" width="75" height="120" rx="4" fill="#3B5B50"/>' +
+'<polygon points="60,110 102,76 145,110" fill="' + accentBuild + '"/>' +
+'<rect x="160" y="88" width="90" height="142" rx="4" fill="#24473B"/>' +
+'<rect x="270" y="122" width="110" height="108" rx="4" fill="#527367"/>' +
+'<polygon points="265,122 325,86 385,122" fill="#C46D53"/>' +
+'<rect x="400" y="96" width="85" height="134" rx="4" fill="#1A362D"/>' +
+'<rect x="0" y="230" width="600" height="30" fill="#D8D0C5"/>' +
+'</svg>'
+);
+}
+// budget / route theme
+return (
+'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
+'<rect width="600" height="260" fill="#EBF0EC"/>' +
+'<circle cx="130" cy="150" r="14" fill="#C46D53"/>' +
+'<circle cx="315" cy="95" r="14" fill="#274D41"/>' +
+'<circle cx="485" cy="145" r="14" fill="#C46D53"/>' +
+'<path d="M130 150 Q220 75 315 95 T485 145" fill="none" stroke="#1A362D" stroke-width="4" stroke-dasharray="10 8"/>' +
+'<polygon points="305,62 332,72 308,82" fill="#C46D53"/>' +
+'<path d="M0 212 Q180 190 360 212 T600 205 L600 260 L0 260 Z" fill="#274D41"/>' +
+'</svg>'
+);
+}
+
+var SECTIONS = {
+all: { title: 'Все материалы журнала (13)', desc: 'Нажмите на любую карточку, чтобы открыть отдельную страницу статьи.' },
+'2026': { title: 'Открытие 2026 года (3 статьи)', desc: 'Направления с растущим интересом и спокойной атмосферой.' },
+'2027': { title: 'Места 2027 года (3 статьи)', desc: 'Локации, которые готовятся к новому витку популярности в 2027 году.' },
+city: { title: 'Городской туризм (3 статьи)', desc: 'Комфортные города для неспешных прогулок без перегруженных центров.' },
+beach: { title: 'Пляжный туризм (3 статьи)', desc: 'Просторные пляжи и тихие бухты с хорошим уровнем безопасности.' },
+budget: { title: 'Бюджетный туризм из России сегодня', desc: 'Обзор направлений, логистики перелётов и способов оптимизации расходов.' }
+};
+
+var ARTICLES = [
+{
+id: 1,
+section: '2026',
+sectionName: 'Открытие 2026 года',
+mood: 'mountains',
+theme: 'mountains',
+title: 'Верхняя Сванетия и тропы вокруг Местии',
+place: 'Грузия',
+readTime: '6 мин',
+safety: '9.2 / 10',
+excerpt: 'Высокогорные долины, средневековые сванские башни и радиальные треки без суеты больших курортов.',
+body: [
+'Верхняя Сванетия остаётся одним из самых выразительных горных регионов Кавказа, где поток путешественников распределяется по десяткам троп и небольших сёл.',
+'Местия служит удобной базой: отсюда легко выходить на однодневные маршруты к леднику Чалаади, озёрам Корульди и смотровым гребням, возвращаясь вечером в семейные гостевые дома.',
+'Инфраструктура здесь заметно обновилась — появились маркированные тропы, кафе с локальной кухней и регулярные трансферы, но атмосфера горного посёлка по-прежнему сохраняется.'
+ ],
+tip: 'Лучшее время для спокойных прогулок — вторая половина мая, июнь и сентябрь: в эти недели погода устойчивая, а на тропах значительно меньше групп.',
+sketches: [
+{ variant: 1, caption: 'Панорама Главного Кавказского хребта и башни Местии' },
+{ variant: 2, caption: 'Утренний радиальный выход к леднику Чалаади' },
+{ variant: 3, caption: 'Высокогорные долины на пути в Ушгули' }
+ ]
+},
+{
+id: 2,
+section: '2026',
+sectionName: 'Открытие 2026 года',
+mood: 'mountains',
+theme: 'mountains',
+title: 'Тропа Пекое в чайных холмах Шри-Ланки',
+place: 'Шри-Ланка',
+readTime: '7 мин',
+safety: '9.0 / 10',
+excerpt: 'Пеший маршрут длиной более 300 км через плантации, горные деревни и панорамные перевалы.',
+body: [
+'Тропа Пекое объединяет старинные дороги чайных плантаций в центральной части Шри-Ланки. Вместо переполненных смотровых площадок вы идёте по тихим хребтам между Канди, Хаттоном и Эллой.',
+'Маршрут разбит на 22 самостоятельных этапа, поэтому можно выбрать два-три наиболее живописных отрезка по 10–14 км без необходимости идти весь путь с тяжёлым рюкзаком.',
+'Местные жители доброжелательны, а на финише каждого этапа легко уехать на поезде или тук-туке в небольшой бутик-отель среди плантаций.'
+ ],
+tip: 'Выходите на этап в 7:00 утра: до полудня в холмах держится ясная видимость, а после обеда часто опускается облачность.',
+sketches: [
+{ variant: 2, caption: 'Зелёные террасы центрального нагорья' },
+{ variant: 1, caption: 'Утренние перевалы между Хаттоном и Хапутале' },
+{ variant: 3, caption: 'Короткие этапы с возвращением на локальном поезде' }
+ ]
+},
+{
+id: 3,
+section: '2026',
+sectionName: 'Открытие 2026 года',
+mood: 'sea',
+theme: 'sea',
+title: 'Остров Алоннисос: сосновые бухты Северных Спорад',
+place: 'Греция',
+readTime: '5 мин',
+safety: '9.5 / 10',
+excerpt: 'Спокойный греческий остров на территории морского заповедника без массовых круизных толп.',
+body: [
+'Пока большинство путешественников выбирает Киклады, Алоннисос в архипелаге Северные Спорады сохраняет камерный уклад жизни и нетронутые сосновые склоны, спускающиеся прямо к воде.',
+'Остров входит в крупнейший морской парк Греции, благодаря чему вода в бухтах отличается высокой прозрачностью, а побережье защищено от плотной застройки.',
+'Вечером жизнь сосредотачивается в старой деревне Хора на вершине холма, откуда открывается круговой обзор на Эгейское море.'
+ ],
+tip: 'Для передвижения между удалёнными галечными бухтами удобнее всего арендовать скутер или компактный автомобиль в порту Патитири.',
+sketches: [
+{ variant: 1, caption: 'Тихие галечные бухты морского заповедника' },
+{ variant: 2, caption: 'Утренний берег со стороны Патитири' },
+{ variant: 3, caption: 'Вечерний свет над Эгейским морем из старой Хоры' }
+ ]
+},
+{
+id: 4,
+section: '2027',
+sectionName: 'Места 2027 года',
+mood: 'city',
+theme: 'city',
+title: 'Лиепая: балтийский простор и культурная столица 2027',
+place: 'Латвия',
+readTime: '6 мин',
+safety: '9.4 / 10',
+excerpt: 'Портовый город на западе Курземе с широким песчаным пляжем, деревянным модерном и музыкальной сценой.',
+body: [
+'В 2027 году Лиепая носит статус культурной столицы Европы, что уже сейчас запускает обновление набережных, арт-пространств и концертных площадок.',
+'При этом город остаётся просторным и неспешным: широкий пляж с мелким белым песком тянется на километры вдоль Приморского парка.',
+'Прогулка по центру сочетает архитектуру югендстиля, тихие деревянные кварталы и исторический район Кароста на севере города.'
+ ],
+tip: 'Остановитесь на 2–3 ночи, чтобы успеть осмотреть центр и провести утро на пустынном участке пляжа у северных молов.',
+sketches: [
+{ variant: 1, caption: 'Кварталы югендстиля и исторический центр' },
+{ variant: 2, caption: 'Прогулочные маршруты у Приморского парка' },
+{ variant: 3, caption: 'Спокойная городская среда у Балтийского моря' }
+ ]
+},
+{
+id: 5,
+section: '2027',
+sectionName: 'Места 2027 года',
+mood: 'sea',
+theme: 'sea',
+title: 'Пунта-дель-Дьябло: дюны и океан в департаменте Роча',
+place: 'Уругвай',
+readTime: '6 мин',
+safety: '9.2 / 10',
+excerpt: 'Небольшой прибрежный посёлок на атлантическом берегу с невысокими деревянными домами и широкими пляжами.',
+body: [
+'Пунта-дель-Дьябло вырос из рыбацкого поселения и сохранил расслабленный характер: здесь нет многоэтажных отелей и шумных набережных.',
+'Рядом расположен национальный парк Санта-Тереза с тенистыми лесами, крепостью XVIII века и несколькими уединёнными бухтами.',
+'Уругвай стабильно входит в число самых спокойных стран Южной Америки, что делает самостоятельные поездки по побережью максимально предсказуемыми.'
+ ],
+tip: 'Выбирайте февраль или март: океан уже хорошо прогрет, а пиковый январский поток местных отпускников идёт на спад.',
+sketches: [
+{ variant: 3, caption: 'Просторный берег Атлантики в Пунта-дель-Дьябло' },
+{ variant: 1, caption: 'Бухты национального парка Санта-Тереза' },
+{ variant: 2, caption: 'Утренний прибой без плотной застройки' }
+ ]
+},
+{
+id: 6,
+section: '2027',
+sectionName: 'Места 2027 года',
+mood: 'mountains',
+theme: 'mountains',
+title: 'Аджлун и Умм-Кайс: дубовые леса севера Иордании',
+place: 'Иордания',
+readTime: '6 мин',
+safety: '9.1 / 10',
+excerpt: 'Зелёные холмы, лесной заповедник и античные руины с видом на долину реки Иордан.',
+body: [
+'Север Иордании сильно отличается от привычных пустынных пейзажей юга: весной и осенью здесь зеленеют дубовые и фисташковые рощи.',
+'В заповеднике Аджлун проложены ухоженные экотропы, а в древней Гадаре (Умм-Кайс) базальтовые колонны соседствуют с панорамной террасой.',
+'Туристический поток здесь в разы ниже, чем в Петре, поэтому осмотр памятников проходит в спокойном темпе.'
+ ],
+tip: 'Совместите поездку на север с посещением Джераша по пути из Аммана — вся петля занимает один-два неспешных дня.',
+sketches: [
+{ variant: 2, caption: 'Зелёные холмы и тропы заповедника Аджлун' },
+{ variant: 3, caption: 'Смотровые террасы древнего Умм-Кайса' },
+{ variant: 1, caption: 'Спокойный маршрут по северу страны' }
+ ]
+},
+{
+id: 7,
+section: 'city',
+sectionName: 'Городской туризм',
+mood: 'city',
+theme: 'city',
+title: 'Колония-дель-Сакраменто и Монтевидео: неспешный ритм Ла-Платы',
+place: 'Уругвай',
+readTime: '6 мин',
+safety: '9.2 / 10',
+excerpt: 'Мощёные улочки исторического квартала и двадцатикилометровая городская набережная рамбла.',
+body: [
+'Колония-дель-Сакраменто очаровывает португальской и испанской архитектурой XVII–XVIII веков, платанами над булыжными мостовыми и видом на широкую реку Ла-Плата.',
+'В двух с половиной часах езды находится Монтевидео — столица с уютными районами Поситос и Пунта-Карретас, книжными лавками и длинной набережной для вечерних прогулок.',
+'Оба города легко исследовать пешком без ощущения суеты мегаполиса.'
+ ],
+tip: 'Останьтесь в Колонии на ночь: после ухода дневных паромов из Буэнос-Айреса исторический центр становится почти пустым.',
+sketches: [
+{ variant: 2, caption: 'Исторический квартал Колонии-дель-Сакраменто' },
+{ variant: 1, caption: 'Пешеходная набережная рамбла в Монтевидео' },
+{ variant: 3, caption: 'Уютные жилые кварталы у воды' }
+ ]
+},
+{
+id: 8,
+section: 'city',
+sectionName: 'Городской туризм',
+mood: 'city',
+theme: 'city',
+title: 'Уайтхорс: компактный северный город у реки Юкон',
+place: 'Канада',
+readTime: '5 мин',
+safety: '9.6 / 10',
+excerpt: 'Спокойная столица территории Юкон, где городские кварталы за десять минут переходят в таёжные тропы.',
+body: [
+'Уайтхорс подходит тем, кто ценит безопасность, чистый воздух и сочетание небольшого города с дикой северной природой.',
+'Вдоль бирюзовой реки Юкон проложена пешеходная тропа к каньону Майлз, а в самом городе работают локальные кофейни, музеи освоения Севера и горячие источники неподалёку.',
+'Даже в летний сезон здесь нет плотных туристических очередей.'
+ ],
+tip: 'Планируйте поездку с июня по начало сентября для пеших прогулок либо в марте, чтобы увидеть северное сияние при комфортной длине светового дня.',
+sketches: [
+{ variant: 3, caption: 'Компактный центр Уайтхорса у реки Юкон' },
+{ variant: 1, caption: 'Выход из города к каньону Майлз' },
+{ variant: 2, caption: 'Спокойный ритм северной столицы' }
+ ]
+},
+{
+id: 9,
+section: 'city',
+sectionName: 'Городской туризм',
+mood: 'budget',
+theme: 'city',
+title: 'Чэнду и Чунцин: парки, чайные дома и многоуровневая архитектура',
+place: 'Китай',
+readTime: '7 мин',
+safety: '9.4 / 10',
+excerpt: 'Два крупных города юго-запада Китая с отличным транспортом, высокой безопасностью и живой локальной культурой.',
+body: [
+'Чэнду славится размеренным образом жизни: в Народном парке жители с утра пьют зелёный чай под бамбуком, играют в шахматы и гуляют вдоль каналов.',
+'Всего в полутора часах на скоростном поезде находится Чунцин — город на крутых холмах у слияния Янцзы и Цзялинцзян с многоуровневыми переходами и канатными дорогами.',
+'При обилии кварталов легко уйти на пару улиц в сторону от популярных точек и оказаться в тихом зелёном районе.'
+ ],
+tip: 'Установите заранее приложение Alipay с привязанной зарубежной картой или пополнением — оно заменяет и проездной в метро, и оплату в кафе.',
+sketches: [
+{ variant: 1, caption: 'Чайные дома и тенистые парки Чэнду' },
+{ variant: 2, caption: 'Многоуровневая застройка холмистого Чунцина' },
+{ variant: 3, caption: 'Удобная связка скоростным поездом за 1.5 часа' }
+ ]
+},
+{
+id: 10,
+section: 'beach',
+sectionName: 'Пляжный туризм',
+mood: 'sea',
+theme: 'sea',
+title: 'Бэйдайхэ: сосновый берег Бохайского залива',
+place: 'Китай',
+readTime: '5 мин',
+safety: '9.3 / 10',
+excerpt: 'Зелёный приморский курорт в трёх часах на поезде от Пекина с длинными прогулочными аллеями.',
+body: [
+'Бэйдайхэ отличается обилием сосновых парков, невысокой застройкой у берега и пологим песчаным входом в воду.',
+'В будние дни и в бархатный сезон в сентябре набережные здесь спокойные и располагают к долгим прогулкам вдоль залива и наблюдению за птицами в парке Гэцзыво.',
+'Высокий уровень порядка и развитая железнодорожная сеть делают поездку простой и понятной.'
+ ],
+tip: 'Избегайте пиковых выходных в июле–августе и выбирайте сентябрь: море остаётся тёплым, а пляжи становятся просторными.',
+sketches: [
+{ variant: 2, caption: 'Пологий песчаный берег Бохайского залива' },
+{ variant: 1, caption: 'Прогулочные аллеи в тени сосновых рощ' },
+{ variant: 3, caption: 'Бархатный сезон у моря в сентябре' }
+ ]
+},
+{
+id: 11,
+section: 'beach',
+sectionName: 'Пляжный туризм',
+mood: 'sea',
+theme: 'sea',
+title: 'Полуостров Сон Тра и тихие пляжи к югу от Дананга',
+place: 'Вьетнам',
+readTime: '6 мин',
+safety: '9.2 / 10',
+excerpt: 'Зелёные склоны полуострова, уединённые бухты и широкие песчаные пляжи в стороне от центральных кварталов.',
+body: [
+'Если отойти от центрального участка пляжа Ми Кхе в сторону полуострова Сон Тра или южнее к Нон Ныок, береговая линия становится значительно спокойнее.',
+'На самом полуострове Сон Тра сохранился тропический лес с извилистой панорамной дорогой, смотровыми площадками и небольшими каменистыми бухтами.',
+'При этом вся городская инфраструктура, свежие морепродукты и аэропорт остаются в 15–20 минутах езды.'
+ ],
+tip: 'Оптимальный сезон для центрального Вьетнама — с февраля по август, когда на побережье стоит сухая солнечная погода и спокойное море.',
+sketches: [
+{ variant: 1, caption: 'Зелёные склоны полуострова Сон Тра' },
+{ variant: 3, caption: 'Широкая полоса песка к югу от города' },
+{ variant: 2, caption: 'Спокойные утренние бухты в сухой сезон' }
+ ]
+},
+{
+id: 12,
+section: 'beach',
+sectionName: 'Пляжный туризм',
+mood: 'sea',
+theme: 'sea',
+title: 'Пляжи департамента Роча: Ла-Педрера и Кабо-Полонио',
+place: 'Уругвай',
+readTime: '6 мин',
+safety: '9.3 / 10',
+excerpt: 'Океанские пляжи с дюнами, скалистыми мысами и заповедным побережьем без транзитного автотрафика.',
+body: [
+'Департамент Роча на востоке Уругвая — это десятки километров открытого атлантического берега, где посёлки разделены природными парками и лагунами.',
+'В Кабо-Полонио въезд личных машин запрещён: к маяку и дюнам доставляют на специальных внедорожниках заповедника, благодаря чему здесь царит тишина.',
+'Соседняя Ла-Педрера предлагает уютные небольшие отели и скалистый берег с отличным обзором океана.'
+ ],
+tip: 'Возьмите ветровку даже летом: свежий океанский бриз делает вечера прохладными.',
+sketches: [
+{ variant: 3, caption: 'Дюны и заповедный берег Кабо-Полонио' },
+{ variant: 2, caption: 'Скалистые мысы Ла-Педреры' },
+{ variant: 1, caption: 'Открытое побережье без транзитных дорог' }
+ ]
+},
+{
+id: 13,
+section: 'budget',
+sectionName: 'Бюджетный туризм из России сегодня',
+mood: 'budget',
+theme: 'budget',
+title: 'Куда и как бюджетно слетать из России: страны, стыковки и лайфхаки',
+place: 'Узбекистан • Армения • Грузия • Вьетнам • Китай',
+readTime: '8 мин',
+safety: '9.2 / 10',
+excerpt: 'Практический обзор доступных направлений с недорогим проживанием, понятным въездом и разумной стоимостью перелёта.',
+body: [
+'Самый доступный по перелёту и расходам на месте вариант — страны ближнего зарубежья: Узбекистан (Ташкент, Самарканд, Бухара), Армения и Грузия. Перелёт занимает 3–4 часа, виза не требуется, а обед в локальном кафе и ночь в хорошем гостевом доме обходятся заметно дешевле европейских направлений.',
+'Для морского и городского отдыха в Азии наиболее выгодны Китай и Вьетнам: регулярные рейсы из крупных городов, а также стыковки через азиатские хабы позволяют поймать билеты по умеренным тарифам.',
+'Чтобы снизить итоговый бюджет на 25–35%, планируйте вылет в будние дни, избегайте пиковых дат и комбинируйте перелёт с внутренними поездами или автобусами.'
+ ],
+tip: 'Перед поездкой проверьте актуальные правила въезда, способы оплаты на месте и сравнивайте цены на проживание сразу на нескольких площадках.',
+sketches: [
+{ variant: 1, caption: 'Короткие перелёты в Узбекистан, Армению и Грузию' },
+{ variant: 2, caption: 'Выгодные стыковочные маршруты в Китай и Вьетнам' },
+{ variant: 3, caption: 'Экономия за счёт вылетов в будни и локального транспорта' }
+ ]
+}
+];
+
+var state = {
+section: 'all',
+mood: 'all',
+search: '',
+currentArticleId: 1
+};
+
+var catalogView = document.getElementById('catalogView');
+var articleView = document.getElementById('articleView');
+var gridEl = document.getElementById('articlesGrid');
+var searchInput = document.getElementById('searchInput');
+
+function syncActiveButtons() {
+document.querySelectorAll('#topNav .nav-btn').forEach(function (btn) {
+btn.classList.toggle('active', btn.getAttribute('data-sec') === state.section);
+});
+document.querySelectorAll('#rubricsGrid .rubric-card').forEach(function (card) {
+card.classList.toggle('active', card.getAttribute('data-sec') === state.section);
+});
+document.querySelectorAll('#moodFilters .mood-pill').forEach(function (pill) {
+pill.classList.toggle('active', pill.getAttribute('data-mood') === state.mood);
+});
+}
+
+function showCatalog(sec) {
+if (typeof sec === 'string') {
+state.section = SECTIONS[sec] ? sec : 'all';
+}
+syncActiveButtons();
+
+var secInfo = SECTIONS[state.section] || SECTIONS.all;
+document.getElementById('bannerTitle').textContent = secInfo.title;
+document.getElementById('bannerDesc').textContent = secInfo.desc;
+
+var q = (state.search || '').trim().toLowerCase();
+var filtered = ARTICLES.filter(function (a) {
+var okSec = state.section === 'all' || a.section === state.section;
+var okMood = state.mood === 'all' || a.mood === state.mood;
+var text = (a.title + ' ' + a.place + ' ' + a.excerpt + ' ' + a.sectionName).toLowerCase();
+var okQuery = !q || text.indexOf(q) !== -1;
+return okSec && okMood && okQuery;
+});
+
+articleView.classList.add('view-hidden');
+catalogView.classList.remove('view-hidden');
+
+if (!filtered.length) {
+gridEl.innerHTML =
+'<div class="tool-box" style="grid-column:1/-1;">' +
+'<h3>Маршруты не найдены</h3>' +
+'<p style="color:var(--muted);margin:8px 0 14px;">Попробуйте выбрать другой формат или сбросить поиск.</p>' +
+'<button type="button" class="btn-primary" id="emptyResetBtn">Показать все статьи</button>' +
+'</div>';
+var emptyBtn = document.getElementById('emptyResetBtn');
+if (emptyBtn) {
+emptyBtn.addEventListener('click', resetAllFilters);
+}
+return;
+}
+
+gridEl.innerHTML = filtered.map(function (art) {
+return (
+'<article class="card">' +
+'<div class="card-art" data-open-id="' + art.id + '">' +
+getThemeSvg(art.theme, 1) +
+'<span class="card-tag">' + art.sectionName + '</span>' +
+'</div>' +
+'<div class="card-body">' +
+'<div class="card-meta">' + art.place + ' • ' + art.readTime + '</div>' +
+'<button type="button" class="card-title-btn" data-open-id="' + art.id + '">' +
+'<h3 class="card-title">' + art.title + '</h3>' +
+'</button>' +
+'<p class="card-excerpt">' + art.excerpt + '</p>' +
+'<div class="card-footer">' +
+'<span class="safety-badge">Безопасность: ' + art.safety + '</span>' +
+'<button type="button" class="btn-primary" data-open-id="' + art.id + '">Читать →</button>' +
+'</div>' +
+'</div>' +
+'</article>'
+);
+}).join('');
+}
+
+function openArticle(articleId, pushHash) {
+var idx = -1;
+for (var i = 0; i < ARTICLES.length; i++) {
+if (ARTICLES[i].id === Number(articleId)) {
+idx = i;
+break;
+}
+}
+if (idx === -1) idx = 0;
+
+var art = ARTICLES[idx];
+state.currentArticleId = art.id;
+var prevArt = ARTICLES[(idx - 1 + ARTICLES.length) % ARTICLES.length];
+var nextArt = ARTICLES[(idx + 1) % ARTICLES.length];
+
+document.querySelectorAll('#topNav .nav-btn').forEach(function (btn) {
+btn.classList.toggle('active', btn.getAttribute('data-sec') === art.section);
+});
+
+var crumbSec = document.getElementById('crumbSecBtn');
+crumbSec.textContent = art.sectionName;
+crumbSec.setAttribute('data-sec', art.section);
+document.getElementById('crumbCurrent').textContent = art.place;
+
+document.getElementById('artSectionPill').textContent = art.sectionName;
+document.getElementById('artTitle').textContent = art.title;
+document.getElementById('artStats').innerHTML =
+'<span><strong>Направление:</strong> ' + art.place + '</span>' +
+'<span><strong>Безопасность:</strong> ' + art.safety + '</span>' +
+'<span><strong>Время чтения:</strong> ' + art.readTime + '</span>';
+
+document.getElementById('artHeroIllustration').innerHTML = getThemeSvg(art.theme, 1);
+
+document.getElementById('artBody').innerHTML = art.body.map(function (p) {
+return '<p>' + p + '</p>';
+}).join('');
+
+document.getElementById('artTipText').textContent = art.tip;
+
+document.getElementById('artSketches').innerHTML = art.sketches.map(function (sk) {
+return (
+'<div class="sketch-card">' +
+getThemeSvg(art.theme, sk.variant) +
+'<div class="sketch-caption">' + sk.caption + '</div>' +
+'</div>'
+);
+}).join('');
+
+var prevBtn = document.getElementById('prevArtBtn');
+prevBtn.setAttribute('data-open-id', prevArt.id);
+prevBtn.textContent = '← ' + prevArt.place;
+
+var nextBtn = document.getElementById('nextArtBtn');
+nextBtn.setAttribute('data-open-id', nextArt.id);
+nextBtn.textContent = nextArt.place + ' →';
+
+catalogView.classList.add('view-hidden');
+articleView.classList.remove('view-hidden');
+
+if (pushHash !== false && window.history && window.history.replaceState) {
+window.history.replaceState(null, '', '#article-' + art.id);
+}
+window.scrollTo(0, 0);
+}
+
+function resetAllFilters() {
+state.section = 'all';
+state.mood = 'all';
+state.search = '';
+if (searchInput) searchInput.value = '';
+if (window.history && window.history.replaceState) {
+window.history.replaceState(null, '', '#home');
+}
+showCatalog('all');
+}
+
+function recalcBudget() {
+var sel = document.getElementById('destSelect');
+var daysEl = document.getElementById('daysInput');
+var outEl = document.getElementById('budgetOut');
+if (!sel || !daysEl || !outEl) return;
+var daily = parseInt(sel.value, 10) || 5000;
+var flight = parseInt(sel.options[sel.selectedIndex].getAttribute('data-flight'), 10) || 30000;
+var days = Math.max(1, parseInt(daysEl.value, 10) || 7);
+var total = flight + daily * days;
+outEl.textContent = 'Итого: ~' + total.toLocaleString('ru-RU') + ' ₽ (перелёт ~' + flight.toLocaleString('ru-RU') + ' ₽)';
+}
+
+function updateChecklist() {
+var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk-box'));
+var done = boxes.filter(function (b) { return b.checked; }).length;
+var pct = Math.round((done / (boxes.length || 1)) * 100);
+document.getElementById('chkProgress').style.width = pct + '%';
+document.getElementById('chkStatus').textContent = 'Готово ' + done + ' из ' + boxes.length + ' пунктов';
+}
+
+// Navigation & Buttons
+document.getElementById('topNav').addEventListener('click', function (e) {
+var btn = e.target.closest('.nav-btn');
+if (!btn) return;
+var sec = btn.getAttribute('data-sec') || 'all';
+if (window.history && window.history.replaceState) {
+window.history.replaceState(null, '', sec === 'all' ? '#home' : '#section-' + sec);
+}
+showCatalog(sec);
+window.scrollTo(0, 0);
+});
+
+document.getElementById('rubricsGrid').addEventListener('click', function (e) {
+var card = e.target.closest('.rubric-card');
+if (!card) return;
+var sec = card.getAttribute('data-sec') || 'all';
+showCatalog(sec);
+var banner = document.getElementById('bannerTitle');
+if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('moodFilters').addEventListener('click', function (e) {
+var pill = e.target.closest('.mood-pill');
+if (!pill) return;
+state.mood = pill.getAttribute('data-mood') || 'all';
+showCatalog(state.section);
+});
+
+gridEl.addEventListener('click', function (e) {
+var trigger = e.target.closest('[data-open-id]');
+if (!trigger) return;
+openArticle(trigger.getAttribute('data-open-id'), true);
+});
+
+document.getElementById('brandLink').addEventListener('click', function (e) {
+e.preventDefault();
+resetAllFilters();
+window.scrollTo(0, 0);
+});
+
+document.getElementById('startReadingBtn').addEventListener('click', function () {
+openArticle(1, true);
+});
+
+document.getElementById('randomArticleBtn').addEventListener('click', function () {
+var rnd = ARTICLES[Math.floor(Math.random() * ARTICLES.length)];
+openArticle(rnd.id, true);
+});
+
+document.getElementById('toToolsBtn').addEventListener('click', function () {
+var el = document.getElementById('toolsSection');
+if (el) el.scrollIntoView({ behavior: 'smooth' });
+});
+
+searchInput.addEventListener('input', function () {
+state.search = searchInput.value;
+showCatalog(state.section);
+});
+
+document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+document.getElementById('showAllBtn').addEventListener('click', resetAllFilters);
+
+// Article view buttons
+document.getElementById('crumbHomeBtn').addEventListener('click', function () {
+resetAllFilters();
+window.scrollTo(0, 0);
+});
+
+document.getElementById('crumbSecBtn').addEventListener('click', function () {
+var sec = this.getAttribute('data-sec') || 'all';
+showCatalog(sec);
+window.scrollTo(0, 0);
+});
+
+document.getElementById('backCatalogBtn').addEventListener('click', function () {
+showCatalog(state.section);
+window.scrollTo(0, 0);
+});
+
+document.getElementById('prevArtBtn').addEventListener('click', function () {
+openArticle(this.getAttribute('data-open-id'), true);
+});
+
+document.getElementById('nextArtBtn').addEventListener('click', function () {
+openArticle(this.getAttribute('data-open-id'), true);
+});
+
+// Calculator & Checklist
+document.getElementById('destSelect').addEventListener('change', recalcBudget);
+document.getElementById('daysInput').addEventListener('input', recalcBudget);
+document.getElementById('resetCalcBtn').addEventListener('click', function () {
+document.getElementById('destSelect').selectedIndex = 0;
+document.getElementById('daysInput').value = 7;
+recalcBudget();
+});
+
+document.getElementById('chkList').addEventListener('change', function (e) {
+if (e.target.classList.contains('chk-box')) updateChecklist();
+});
+document.getElementById('resetChkBtn').addEventListener('click', function () {
+document.querySelectorAll('.chk-box').forEach(function (b) { b.checked = false; });
+updateChecklist();
+});
+
+document.getElementById('scrollTopBtn').addEventListener('click', function () {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function handleInitialHash() {
+var hash = (window.location.hash || '').replace(/^#/, '');
+if (hash.indexOf('article-') === 0) {
+var id = parseInt(hash.replace('article-', ''), 10);
+if (!isNaN(id)) {
+openArticle(id, false);
+return;
+}
+}
+if (hash.indexOf('section-') === 0) {
+var sec = hash.replace('section-', '');
+showCatalog(sec);
+return;
+}
+showCatalog('all');
+}
+
+window.addEventListener('hashchange', handleInitialHash);
+recalcBudget();
+updateChecklist();
+handleInitialHash();
+})();
+</script>
+</body>
+</html>
