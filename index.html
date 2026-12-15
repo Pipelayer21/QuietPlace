@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТИХИЙ ГОРИЗОНТ — Путешествия без толп и суеты</title>
+<!-- Подключение Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Подключение шрифтов Google Fonts: Playfair Display & Plus Jakarta Sans / Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+ivory: '#FAF8F5',
+sand: '#EFECE6',
+sandDark: '#E2DDD3',
+pine: '#1A362D',
+pineLight: '#284D40',
+terracotta: '#C46D53',
+terracottaHover: '#AE5A41',
+charcoal: '#232625',
+muted: '#646A68'
+},
+fontFamily: {
+serif: ['"Playfair Display"', 'Georgia', 'serif'],
+sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+/* Базовые настройки скроллбара и плавных переходов /
+body {
+background-color: #FAF8F5;
+color: #232625;
+font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+overflow-x: hidden;
+}
+.font-editorial {
+font-family: 'Playfair Display', Georgia, serif;
+}
+/ Скрытие полосы прокрутки для горизонтального меню фильтров на мобильных /
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/ Анимация появления карточек /
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(16px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.animate-fade-up {
+animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/ Стилизация ридера статьи */
+.article-prose p {
+margin-bottom: 1.35rem;
+line-height: 1.82;
+font-size: 1.0625rem;
+color: #2C302E;
+}
+.article-prose h3 {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: 1.5rem;
+font-weight: 600;
+color: #1A362D;
+margin-top: 2.25rem;
+margin-bottom: 0.85rem;
+line-height: 1.3;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+<!-- ВЕРХНЯЯ НАВИГАЦИОННАЯ ПАНЕЛЬ (STICKY HEADER) -->
+<header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sandDark/80 transition-all">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Логотип журнала -->
+<a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group">
+<div class="w-10 h-10 rounded-full bg-pine text-ivory flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+</svg>
+</div>
+<div>
+<span class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-pine block leading-none">ТИХИЙ ГОРИЗОНТ</span>
+<span class="text-[10px] uppercase tracking-[0.22em] text-muted font-medium block mt-1">Quiet Horizon Journal</span>
+</div>
+</a>
+
+<!-- Навигация по 5 разделам + Все статьи (Desktop) -->
+<nav class="hidden xl:flex items-center gap-1 bg-sand/70 p-1.5 rounded-full border border-sandDark/50" id="desktop-nav">
+<button data-cat="all" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-pine text-ivory shadow-sm">Все статьи (13)</button>
+<button data-cat="discovery2026" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-charcoal hover:text-pine transition-all">Открытие 2026</button>
+<button data-cat="places2027" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-charcoal hover:text-pine transition-all">Места 2027</button>
+<button data-cat="urban" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-charcoal hover:text-pine transition-all">Городской туризм</button>
+<button data-cat="beach" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-charcoal hover:text-pine transition-all">Пляжный туризм</button>
+<button data-cat="budget2026" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-terracotta hover:bg-terracotta/10 transition-all">Бюджет из РФ</button>
+</nav>
+
+<!-- Правая часть: Кнопка перехода к инструментам и мобильное меню -->
+<div class="flex items-center gap-2.5">
+<a href="#tools-section" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-pine/25 text-xs font-medium text-pine hover:bg-pine hover:text-ivory transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+</svg>
+<span>Калькулятор бюджета</span>
+</a>
+<button id="mobile-menu-btn" aria-label="Открыть меню" class="xl:hidden p-2.5 rounded-full bg-sand text-pine hover:bg-sandDark transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+</svg>
+</button>
+</div>
+</div>
+
+<!-- Горизонтальная лента разделов для мобильных и планшетов -->
+<div class="xl:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1" id="mobile-nav">
+<button data-cat="all" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs font-medium bg-pine text-ivory">Все статьи (13)</button>
+<button data-cat="discovery2026" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal">Открытие 2026</button>
+<button data-cat="places2027" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal">Места 2027</button>
+<button data-cat="urban" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal">Городской туризм</button>
+<button data-cat="beach" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal">Пляжный туризм</button>
+<button data-cat="budget2026" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-terracotta">Бюджет из РФ</button>
+</div>
+</div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН (HERO SECTION) -->
+<section class="relative overflow-hidden bg-pine text-ivory pt-12 pb-16 sm:pt-20 sm:pb-24">
+<!-- Фоновая фотография с мягким затемнением -->
+<div class="absolute inset-0 z-0">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80"
+alt="Уединенная горная долина на рассвете"
+onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1A362D/FAF8F5?text=Quiet+Horizon+Travel';"
+class="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-1000">
+<div class="absolute inset-0 bg-gradient-to-t from-pine via-pine/75 to-pine/40"></div>
+</div>
+
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/10 backdrop-blur-md border border-ivory/20 text-xs tracking-wider uppercase text-sand mb-6">
+<span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+<span>Манифест анти-овертуризма • Выпуск 2026–2027</span>
+</div>
+<h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-ivory mb-6">
+Искусство путешествовать туда, где слышно <span class="italic font-normal text-terracotta">собственные шаги</span>
+</h1>
+<p class="text-base sm:text-lg text-sand/90 leading-relaxed mb-8 max-w-2xl font-light">
+Кураторский путеводитель по безопасным уголкам планеты, где массовый туризм еще не стер аутентичность. От высокогорных башен Сванетии и чайных троп Шри-Ланки до диких пляжей Уругвая и маршрутов 2027 года.
+</p>
+
+<!-- Кнопки быстрого перехода -->
+<div class="flex flex-wrap items-center gap-4 mb-12">
+<a href="#articles-explorer" class="px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white font-medium text-sm transition-all shadow-lg shadow-terracotta/25 flex items-center gap-2">
+<span>Исследовать 13 направлений</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+</svg>
+</a>
+<button onclick="selectCategoryAndScroll('budget2026')" class="px-6 py-3.5 rounded-full bg-ivory/10 hover:bg-ivory/20 backdrop-blur-sm border border-ivory/25 text-ivory font-medium text-sm transition-all">
+Гид: куда бюджетно слетать из РФ
+</button>
+</div>
+</div>
+
+<!-- Индикаторы философии журнала -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-ivory/15">
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-terracotta font-editorial text-2xl sm:text-3xl font-bold mb-1">8.8 – 9.7 / 10</div>
+<div class="text-xs uppercase tracking-wider text-sand/70 font-medium mb-1">Индекс безопасности</div>
+<p class="text-xs text-sand/80 leading-relaxed">Только проверенные регионы с низким уровнем преступности и дружелюбной средой.</p>
+</div>
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-ivory font-editorial text-2xl sm:text-3xl font-bold mb-1">Анти-овертуризм</div>
+<div class="text-xs uppercase tracking-wider text-sand/70 font-medium mb-1">Индекс тишины локаций</div>
+<p class="text-xs text-sand/80 leading-relaxed">Никаких очередей за фото и переполненных набережных — только живая культура и природа.</p>
+</div>
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-ivory font-editorial text-2xl sm:text-3xl font-bold mb-1">2026 — 2027</div>
+<div class="text-xs uppercase tracking-wider text-sand/70 font-medium mb-1">На шаг впереди трендов</div>
+<p class="text-xs text-sand/80 leading-relaxed">Новые пешие маршруты, культурные столицы и актуальная логистика для путешественников из РФ.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ПАНЕЛЬ ПОИСКА И ФИЛЬТРАЦИИ СТАТЕЙ -->
+<section id="articles-explorer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+<div class="bg-sand/70 rounded-3xl p-5 sm:p-7 border border-sandDark/70 shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sandDark">
+<div>
+<h2 class="font-editorial text-2xl sm:text-3xl font-bold text-pine">Коллекция маршрутов и историй</h2>
+<p class="text-sm text-muted mt-1">Отфильтруйте направления по визовым правилам, бюджету, уровню безопасности или найдите страну по названию.</p>
+</div>
+<!-- Поиск по статьям -->
+<div class="relative w-full lg:w-80">
+<input type="text" id="search-input" placeholder="Поиск: Грузия, Уругвай, Китай, пляжи..."
+class="w-full pl-10 pr-4 py-2.5 rounded-full bg-ivory border border-sandDark text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:border-pine transition-colors">
+<svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+</svg>
+</div>
+</div>
+
+<!-- Дополнительные фильтры (Безвиз, Бюджет, Безопасность) -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="text-xs font-semibold uppercase tracking-wider text-muted mr-1">Фильтры:</span>
+
+<button id="filter-visafree" onclick="toggleAttributeFilter('visaFree')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all flex items-center gap-1.5">
+<span>🛂 Без визы для РФ</span>
+</button>
+
+<button id="filter-budget" onclick="toggleAttributeFilter('budget')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all flex items-center gap-1.5">
+<span>💰 Бюджетный сегмент</span>
+</button>
+
+<button id="filter-topsafety" onclick="toggleAttributeFilter('topSafety')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all flex items-center gap-1.5">
+<span>🛡️ Безопасность 9.2+</span>
+</button>
+</div>
+
+<div class="flex items-center gap-3 text-xs text-muted">
+<span id="results-counter">Показано: 13 статей</span>
+<button onclick="resetFilters()" class="text-terracotta hover:underline font-medium">Сбросить всё</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ОСНОВНАЯ СЕТКА СТАТЕЙ -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+<!-- Заголовок текущей выбранной категории -->
+<div id="category-banner" class="mb-8 hidden animate-fade-up">
+<div class="inline-block px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold uppercase tracking-wider mb-2" id="cat-badge">Раздел</div>
+<h3 class="font-editorial text-2xl sm:text-3xl font-bold text-pine" id="cat-title">Заголовок раздела</h3>
+<p class="text-sm text-muted mt-1 max-w-3xl" id="cat-desc">Описание раздела</p>
+</div>
+
+<!-- Контейнер карточек статей -->
+<div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+<!-- Карточки рендерятся динамически через JavaScript -->
+</div>
+
+<!-- Сообщение если ничего не найдено -->
+<div id="empty-state" class="hidden text-center py-16 bg-sand/40 rounded-3xl border border-sandDark">
+<div class="w-14 h-14 rounded-full bg-sand mx-auto flex items-center justify-center text-pine mb-4">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+</svg>
+</div>
+<h3 class="font-editorial text-xl font-bold text-pine mb-2">По вашему запросу маршрутов не найдено</h3>
+<p class="text-sm text-muted mb-5">Попробуйте изменить параметры поиска или сбросить активные фильтры.</p>
+<button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-pine text-ivory text-xs font-medium hover:bg-pineLight transition-colors">Показать все 13 статей</button>
+</div>
+</main>
+
+<!-- ПОЛЕЗНЫЕ ИНСТРУМЕНТЫ ПУТЕШЕСТВЕННИКА: КАЛЬКУЛЯТОР БЮДЖЕТА И ЧЕК-ЛИСТ БЕЗОПАСНОСТИ -->
+<section id="tools-section" class="bg-sand border-t border-sandDark py-16 sm:py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Практикум путешественника</span>
+<h2 class="font-editorial text-3xl sm:text-4xl font-bold text-pine mt-2">Планировщик тихого маршрута</h2>
+<p class="text-sm text-muted mt-3">Рассчитайте примерный бюджет поездки с вылетом из России и проверьте готовность к безопасному самостоятельному путешествию.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Интерактивный калькулятор бюджета и подбора направления (7 колонок) -->
+<div class="lg:col-span-7 bg-ivory rounded-3xl p-6 sm:p-8 border border-sandDark shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-editorial text-2xl font-bold text-pine">Калькулятор бюджета и подбора</h3>
+<span class="px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-medium">Цены 2026–2027</span>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Направление из подборки</label>
+<select id="calc-dest" onchange="calculateTripBudget()" class="w-full px-4 py-3 rounded-2xl bg-sand/60 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-pine">
+<option value="georgia" data-flight="34000" data-day="5500" data-visa="Без визы (до 365 дней)" data-article="1">Грузия: Местия и Сванетия</option>
+<option value="china_beach" data-flight="42000" data-day="5000" data-visa="Безвизовые группы / виза" data-article="10">Китай: Бэйдайхэ (Желтое море)</option>
+<option value="china_city" data-flight="44000" data-day="6200" data-visa="Транзит 240ч / виза" data-article="9">Китай: Чэнду и Чунцин</option>
+<option value="vietnam" data-flight="56000" data-day="4800" data-visa="Без визы до 45 дней" data-article="11">Вьетнам: Дананг и п-ов Сон Тра</option>
+<option value="srilanka" data-flight="58000" data-day="5200" data-visa="Бесплатная виза / ETA" data-article="2">Шри-Ланка: Тропа Пекое</option>
+<option value="jordan" data-flight="54000" data-day="7500" data-visa="Виза по прилете (Jordan Pass)" data-article="6">Иордания: Аджлун и Умм-Кайс</option>
+<option value="latvia" data-flight="48000" data-day="8500" data-visa="Шенгенская виза" data-article="4">Латвия: Лиепая (КСЕ 2027)</option>
+<option value="greece" data-flight="55000" data-day="9500" data-visa="Шенгенская виза" data-article="3">Греция: Остров Алоннисос</option>
+<option value="uruguay" data-flight="128000" data-day="9000" data-visa="Без визы до 90 дней" data-article="5">Уругвай: Пунта-дель-Дьябло</option>
+<option value="canada" data-flight="115000" data-day="12500" data-visa="Виза Канады" data-article="8">Канада: Уайтхорс, Юкон</option>
+</select>
+</div>
+
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Стиль комфорта</label>
+<select id="calc-style" onchange="calculateTripBudget()" class="w-full px-4 py-3 rounded-2xl bg-sand/60 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-pine">
+<option value="0.75">Эконом (гестхаусы, локальные кафе, автобусы)</option>
+<option value="1" selected>Баланс (бутик-отели 3–4*, кафе, экскурсии)</option>
+<option value="1.55">Комфорт+ (эко-лоджи, индивидуальные гиды)</option>
+</select>
+</div>
+
+<div>
+<div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+<span>Длительность</span>
+<span id="calc-days-label" class="text-pine">9 дней</span>
+</div>
+<input type="range" id="calc-days" min="4" max="21" value="9" oninput="calculateTripBudget()" class="w-full accent-pine cursor-pointer">
+</div>
+
+<div>
+<div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+<span>Путешественников</span>
+<span id="calc-people-label" class="text-pine">2 чел.</span>
+</div>
+<input type="range" id="calc-people" min="1" max="4" value="2" oninput="calculateTripBudget()" class="w-full accent-pine cursor-pointer">
+</div>
+</div>
+
+<!-- Итоговая карточка расчета -->
+<div class="bg-pine text-ivory rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div>
+<div class="text-xs uppercase tracking-wider text-sand/75 mb-1">Ориентировочный бюджет поездки (с перелетом из РФ)</div>
+<div class="font-editorial text-3xl sm:text-4xl font-bold text-ivory" id="calc-total">215 000 ₽</div>
+<div class="text-xs text-sand/85 mt-1.5" id="calc-breakdown">Перелеты: ~112 000 ₽ • Проживание и питание: ~103 000 ₽ • Без визы до 45 дней</div>
+</div>
+<button id="calc-open-article" onclick="openArticleById(11)" class="shrink-0 px-5 py-3 rounded-full bg-terracotta hover:bg-terracottaHover text-white text-xs font-medium transition-colors">
+Читать гид по месту →
+</button>
+</div>
+</div>
+
+<!-- Интерактивный чек-лист безопасного соло-путешественника (5 колонок) -->
+<div class="lg:col-span-5 bg-ivory rounded-3xl p-6 sm:p-8 border border-sandDark shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-editorial text-2xl font-bold text-pine">Чек-лист тихого соло-маршрута</h3>
+<span id="checklist-progress" class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold">0 / 6</span>
+</div>
+<p class="text-xs text-muted mb-5">Отметьте пункты перед выездом в малотуристические регионы:</p>
+
+<div class="space-y-3" id="safety-checklist">
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Скачаны офлайн-карты (Organic Maps / Maps.me) для горных троп и поселков без 4G</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Оформлена страховка с покрытием треккинга и активного отдыха (ассистанс с телемедициной)</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Подготовлен финансовый микс: новые купюры USD/EUR + карта UnionPay или зарубежного банка</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Маршрут первого дня и контакты отеля переданы близким, настроена eSIM</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Изучены местные правила этикета, дресс-код и часы работы транспорта в глубинке</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/50 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" onchange="updateChecklist()" class="mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">В рюкзаке есть пауэрбанк на 10 000+ мАч, налобный фонарь и базовый тревел-набор</span>
+</label>
+</div>
+</div>
+
+<div id="checklist-done-msg" class="hidden mt-4 p-3 rounded-2xl bg-pine/10 text-pine text-xs font-medium text-center">
+✨ Вы полностью готовы к спокойному и безопасному путешествию!
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ПОДВАЛ (FOOTER) -->
+<footer class="bg-pine text-sand/80 py-12 border-t border-pineLight">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-ivory/10">
+<div>
+<span class="font-editorial text-2xl font-bold text-ivory">ТИХИЙ ГОРИЗОНТ</span>
+<p class="text-xs text-sand/70 mt-1 max-w-md">Независимый тревел-журнал и путеводитель по безопасным маршрутам без массового туризма. Редакция 2026–2027.</p>
+</div>
+<div class="flex flex-wrap gap-4 text-xs">
+<button onclick="selectCategoryAndScroll('discovery2026')" class="hover:text-ivory transition-colors">Открытие 2026</button>
+<button onclick="selectCategoryAndScroll('places2027')" class="hover:text-ivory transition-colors">Места 2027</button>
+<button onclick="selectCategoryAndScroll('urban')" class="hover:text-ivory transition-colors">Городской туризм</button>
+<button onclick="selectCategoryAndScroll('beach')" class="hover:text-ivory transition-colors">Пляжный туризм</button>
+<button onclick="selectCategoryAndScroll('budget2026')" class="hover:text-ivory transition-colors">Бюджет из РФ</button>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-sand/60 gap-2">
+<span>© 2026–2027 «ТИХИЙ ГОРИЗОНТ» (Quiet Horizon Travel). Все маршруты проверены редакцией.</span>
+<span>Фотографии: коллекции Unsplash & Pexels (свободная лицензия).</span>
+</div>
+</div>
+</footer>
+
+<!-- МОДАЛЬНЫЙ РИДЕР СТАТЕЙ (ПОЛНОЭКРАННОЕ ЧТЕНИЕ) -->
+<div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-charcoal/75 backdrop-blur-sm transition-opacity" aria-modal="true" role="dialog">
+<div class="min-h-screen px-2 sm:px-6 py-4 sm:py-8 flex items-start justify-center">
+<div class="relative w-full max-w-4xl bg-ivory rounded-3xl shadow-2xl border border-sandDark overflow-hidden animate-fade-up">
+
+<!-- Верхняя липкая панель ридера -->
+<div class="sticky top-0 z-20 bg-ivory/95 backdrop-blur-md border-b border-sandDark px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+<button onclick="closeArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand hover:bg-sandDark text-pine text-xs font-semibold transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+</svg>
+<span>Назад к списку статей</span>
+</button>
+
+<div class="flex items-center gap-2">
+<span id="modal-category-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-medium">Раздел</span>
+<button onclick="closeArticleModal()" aria-label="Закрыть статью" class="p-2 rounded-full bg-sand hover:bg-terracotta hover:text-white text-charcoal transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+</svg>
+</button>
+</div>
+</div>
+
+<!-- Контент статьи -->
+<article id="modal-article-content" class="px-5 sm:px-10 py-8 sm:py-10">
+<!-- Динамически заполняется JS -->
+</article>
+
+<!-- Навигация между статьями внизу ридера -->
+<div class="bg-sand/80 border-t border-sandDark px-5 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<button id="prev-article-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-ivory border border-sandDark hover:border-pine text-xs font-medium text-pine transition-colors">
+← Предыдущая статья
+</button>
+<button onclick="closeArticleModal()" class="text-xs text-muted hover:text-pine underline">
+Вернуться в каталог журнала
+</button>
+<button id="next-article-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-pine hover:bg-pineLight text-xs font-medium text-ivory transition-colors">
+Следующая статья →
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- БАЗА ДАННЫХ СТАТЕЙ И ЛОГИКА ПРИЛОЖЕНИЯ -->
+<script>
+// Описания 5 основных разделов журнала
+const CATEGORIES = {
+all: {
+badge: 'Все публикации',
+title: 'Полная коллекция тихих направлений',
+desc: '13 проверенных маршрутов по всему миру: от горных долин и чайных троп до спокойных мегаполисов, уединенных пляжей и бюджетных перелетов из России.'
+},
+discovery2026: {
+badge: 'Раздел 1 • Открытие 2026 года',
+title: 'Открытие 2026 года: маршруты на пике свежести',
+desc: 'Направления, которые в 2026 году обрели новую инфраструктуру и пешие тропы, но все еще сохраняют камерность, тишину и высочайший уровень безопасности.'
+},
+places2027: {
+badge: 'Раздел 2 • Места 2027 года',
+title: 'Места 2027 года: опережая волну интереса',
+desc: 'Будущая культурная столица Европы, самая спокойная страна Южной Америки и зеленое античное нагорье Ближнего Востока — успейте увидеть их до прихода больших групп.'
+},
+urban: {
+badge: 'Раздел 3 • Городской туризм',
+title: 'Городской туризм без суеты и стресса',
+desc: 'Города с человеческим масштабом, безупречной вечерней безопасностью, архитектурным характером и отсутствием толп у главных достопримечательностей.'
+},
+beach: {
+badge: 'Раздел 4 • Пляжный туризм',
+title: 'Пляжный туризм: берег, где слышен прибой',
+desc: 'Чистые побережья Желтого моря, заповедные бухты Вьетнама и бескрайние атлантические дюны Уругвая вместо переполненных курортов.'
+},
+budget2026: {
+badge: 'Раздел 5 • Бюджетный туризм из России',
+title: 'Бюджетный туризм из России сегодня (2026–2027)',
+desc: 'Актуальная карта доступных стран, логистика стыковок, правила оплаты и честная таблица расходов на неделю отдыха с перелетом.'
+}
+};
+
+// Полная база из 13 авторских статей с 3 релевантными фотографиями в каждой
+const ARTICLES = [
+// ================= РАЗДЕЛ 1: ОТКРЫТИЕ 2026 ГОДА =================
+{
+id: 1,
+category: 'discovery2026',
+categoryName: 'Открытие 2026 года',
+country: 'Грузия',
+location: 'Местия и Верхняя Сванетия',
+title: 'Местия и Верхняя Сванетия, Грузия: средневековые башни без суеты Тбилиси',
+subtitle: 'Главный горный тренд 2026 года: безопасный треккинг к леднику Чалаади, зеркальные озера Корульди и древнее сванское гостеприимство.',
+readTime: '7 мин чтения',
+safetyScore: 9.3,
+quietScore: '9.4 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 65 000 ₽ / нед.',
+bestSeason: 'Июнь — Октябрь',
+coverImg: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80',
+caption: 'Каменные сванские башни IX–XII веков на фоне заснеженных вершин Большого Кавказа в Местии.'
+},
+{
+url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+caption: 'Утренний свет на высокогорных тропах по пути к озерам Корульди на высоте 2740 метров.'
+},
+{
+url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+caption: 'Ледниковые долины и хвойные леса Верхней Сванетии, где даже в разгар лета легко найти уединение.'
+}
+ ],
+practical: {
+howToGet: 'Прямой рейс из РФ в Кутаиси или Тбилиси, далее 4–5 часов живописной горной дорогой из Кутаиси через Зугдиди или 45-минутный перелет на малом самолете Vanilla Sky из Натахтари.',
+safety: 'Сванетия — один из самых безопасных горных регионов Кавказа. Кодекс чести местных жителей делает гостя неприкосновенным, а маркированные тропы регулярно патрулируются спасателями.',
+budget: 'Гестхаус с домашним ужином и завтраком — 35–50  с человека.',
+bestTime: 'С середины июня до середины октября для пеших маршрутов; февраль–март для камерного фрирайда на курорте Тетнулди.'
+},
+content: &lt;p&gt;Пока центр Тбилиси и винные террасы Кахетии переживают очередной туристический бум, Верхняя Сванетия в 2026 году остается пространством высокогорной тишины. Сюда не доезжают автобусы однодневных экскурсий: зажатая между четырехтысячниками Главного Кавказского хребта, эта историческая область требует неспешного погружения и вознаграждает путешественника редким ощущением первооткрывателя.&lt;/p&gt; &lt;h3&gt;Треккинг к леднику Чалаади и озерам Корульди&lt;/h3&gt; &lt;p&gt;Местия служит идеальной базой для радиальных выходов без тяжелого рюкзака. Самый доступный маршрут ведет к языку ледника Чалаади: подвесной мост через бурную реку Местиачала, реликтовый сосновый лес и морены, где можно вплотную подойти к многовековому льду. Тем, кто готов к более серьезному набору высоты, стоит выйти на рассвете к озерам Корульди — в их гладкой воде, словно в зеркале, отражается двуглавая вершина Ушба.&lt;/p&gt; &lt;h3&gt;Архитектура семейных башен и живая культура&lt;/h3&gt; &lt;p&gt;Знаменитые сванские башни (кошки) — не музейные декорации, а родовые сооружения, веками защищавшие семьи от лавин и набегов. В 2026 году в Местии и соседних общинах Латали и Ленджери открылось несколько камерных семейных музеев и гостевых домов, где хозяйки готовят кубдари (рубленый мясной пирог со сванской солью) по рецептам, не менявшимся столетиями.&lt;/p&gt; &lt;h3&gt;Почему Сванетия идеальна для спокойного соло-путешествия&lt;/h3&gt; &lt;p&gt;В отличие от перегруженных альпийских курортов, здесь нет коммерческой суеты. Вы можете часами идти по тропе вдоль альпийских лугов, встречая лишь пастухов и редких треккеров с других континентов. Вечером в Местии безопасно гулять по подсвеченным улочкам, заглядывая в небольшие кафе с живой полифонической музыкой.&lt;/p&gt;
+},
+{
+id: 2,
+category: 'discovery2026',
+categoryName: 'Открытие 2026 года',
+country: 'Шри-Ланка',
+location: 'Центральное нагорье (Тропа Пекое)',
+title: 'Тропа Пекое (Pekoe Trail), Шри-Ланка: 300 километров чайных плантаций и тишины',
+subtitle: 'Новый пеший маршрут в центральном нагорье как здоровая альтернатива переполненным пляжам юга: прохладный горный воздух, высокая безопасность и эко-туризм.',
+readTime: '8 мин чтения',
+safetyScore: 9.1,
+quietScore: '9.5 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 85 000 ₽ / нед.',
+bestSeason: 'Январь — Апрель, Июль — Сентябрь',
+coverImg: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80',
+caption: 'Изумрудные террасы чайных плантаций Центрального нагорья Шри-Ланки на рассвете.'
+},
+{
+url: 'https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1200&q=80',
+caption: 'Колониальная железная дорога, петляющая сквозь туманные эвкалиптовые леса близ Хапутале.'
+},
+{
+url: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80',
+caption: 'Уединенные тропы Pekoe Trail, проложенные по историческим дорогам сборщиков чая.'
+}
+ ],
+practical: {
+howToGet: 'Перелет из Москвы в Коломбо (прямые рейсы Аэрофлота или удобные стыковки через Шарджу/Дубай), далее поезд или трансфер в Канди или Нувара-Элию (3,5–5 часов).',
+safety: 'Жители нагорья отличаются исключительным дружелюбием и уважением к путникам. На тропах практически отсутствует уличная преступность, а маршруты промаркированы при поддержке ЕС.',
+budget: 'Ночь в колониальном бунгало на плантации — от 45 , билет на панорамный поезд — около 3 $.', bestTime: 'С января по апрель — самая ясная и сухая погода в горах; в июле–августе также комфортно и зелено.' }, content:
+<p>Пока туристы массово штурмуют серф-споты Велигамы и инстаграмный Девятиарочный мост в Элле, в центральном нагорье Шри-Ланки разворачивается тихая революция эко-туризма. Официально запущенная и полностью обустроенная к 2026 году тропа <strong>The Pekoe Trail</strong> — это 300-километровый пеший маршрут, разбитый на 22 живописных этапа от Канди до Нувара-Элии и Хапутале.</p>
+<h3>Путешествие сквозь историю цейлонского чая</h3>
+<p>Тропа проходит по старинным грунтовым дорогам, проложенным еще в XIX веке для транспортировки чайного листа с высокогорных плантаций к железнодорожным станциям. Здесь нет автомобильного трафика: только шелест чайных кустов, эвкалиптовые рощи, водопады и панорамы долин на высоте от 1200 до 2100 метров над уровнем моря. Температура днем держится в пределах комфортных +20…+23 °C — идеальный климат для ходьбы.</p>
+<h3>Как пройти лучшие участки без многодневного похода</h3>
+<p>Вам не обязательно идти все 300 километров с палаткой. Концепция Pekoe Trail построена вокруг формата «день на тропе — ночь в уютном бутик-отеле». Самые тихие и фотогеничные этапы — № 8 (от Норвуда до Богадаванты) и № 14 (от Хапутале до смотровой площадки Липтонс-Сит), где утренний туман расступается над безбрежным морем зеленых холмов.</p>
+<h3>Безопасность и поддержка местных сообществ</h3>
+<p>Маршрут создан для поддержки небольших горных деревень. По пути вы встретите семейные чайные лавки, где заваривают свежий белый чай Silver Tips, и проводников, знающих каждую птицу в местных заповедниках. Уровень безопасности здесь один из самых высоких во всей Южной Азии.</p>
+}, { id: 3, category: 'discovery2026', categoryName: 'Открытие 2026 года', country: 'Греция', location: 'Остров Алоннисос (Северные Спорады)', title: 'Остров Алоннисос, Греция: морской заповедник вместо шумного Санторини', subtitle: 'Архипелаг Северные Спорады: бело-синяя архитектура без толп, крупнейший в Европе морской парк, тюлени-монахи и первый в мире подводный музей.', readTime: '6 мин чтения', safetyScore: 9.6, quietScore: '9.6 / 10', visaFree: false, budgetSegment: false, budgetTag: 'от 115 000 ₽ / нед.', bestSeason: 'Май — Июнь, Сентябрь — Октябрь', coverImg: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80', photos: [ { url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80', caption: 'Каменные дома Старой Хоры на вершине холма Алоннисоса с видом на Эгейское море.' }, { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', caption: 'Кристально чистые бухты Национального морского парка Северных Спорад.' }, { url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80', caption: 'Узкие цветущие улочки без круизных толп и ночных клубов.' } ], practical: { howToGet: 'Перелет со стыковкой (например, через Стамбул или Ереван) в Афины или Салоники, далее автобус/трансфер до порта Волос и 2,5 часа на скоростном катамаране до Алоннисоса.', safety: 'Островная Греция славится практически нулевой преступностью. Местные жители оставляют ключи в дверях, а атмосфера располагает к полному расслаблению.', budget: 'Апартаменты с видом на море — от 75 € в сутки, ужин со свежей рыбой в таверне порта Патитири — 18–25 € на человека.', bestTime: 'Май, июнь, сентябрь и первая половина октября — море уже теплое, а на пляжах царит абсолютный покой.' }, content:
+<p>В 2026 году власти Греции ввели строгие квоты на круизные лайнеры на Санторини и Миконосе, и искушенные путешественники окончательно повернули взгляд на Северные Спорады. Алоннисос — самый зеленый и уединенный обитаемый остров архипелага, где вместо выжженных скал вас встречают вековые сосновые леса, спускающиеся прямо к бирюзовым бухтам.</p>
+<h3>Крупнейший морской заповедник Средиземноморья</h3>
+<p>Алоннисос является центром Национального морского парка Северных Спорад. Охраняемая акватория стала домом для редчайшего средиземноморского тюленя-монаха (Monachus monachus), дельфинов и морских черепах. Вода здесь обладает поразительной прозрачностью: видимость достигает 30 метров. В 2026 году расширились экскурсионные программы в первый в Греции подводный музей у островка Перистера, где на дне покоится античное торговое судно V века до н.э. с тысячами амфор — увидеть его можно даже с помощью виртуального центра в порту, если вы не занимаетесь дайвингом.</p>
+<h3>Старая Хора и пешие тропы</h3>
+<p>На закате стоит подняться в Старую Хору — средневековую деревню на вершине горы, восстановленную художниками и архитекторами в 1970-х годах. Здесь запрещен автомобильный транспорт: узкие мощеные переулки утопают в бугенвиллиях, а с террас крошечных семейных таверн открывается панорама на соседние необитаемые островки.</p>
+<h3>Ритм медленной жизни</h3>
+<p>На Алоннисосе нет аэропорта и огромных сетевых отелей. Это место для тех, кто хочет читать книги под шум цикад, плавать в бухтах Агиос Димитриос и Лефтос Ялос, куда можно дойти пешком по сосновым тропам, и чувствовать себя в полной безопасности в любое время суток.</p>
+`
+},
+
+// ================= РАЗДЕЛ 2: МЕСТА 2027 ГОДА =================
+{
+id: 4,
+category: 'places2027',
+categoryName: 'Места 2027 года',
+country: 'Латвия',
+location: 'Лиепая (Курземе)',
+title: 'Лиепая, Латвия: культурная столица Европы 2027 и балтийские дюны',
+subtitle: 'Почему город на берегу Балтики станет главным открытием 2027 года: кварталы югендстиля, загадочная Кароста и пустынные пляжи с белым песком.',
+readTime: '7 мин чтения',
+safetyScore: 9.4,
+quietScore: '9.2 / 10',
+visaFree: false,
+budgetSegment: false,
+budgetTag: 'от 90 000 ₽ / нед.',
+bestSeason: 'Май — Сентябрь',
+coverImg: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
+caption: 'Широкие балтийские дюны и пустынные песчаные пляжи Лиепаи в мягком северном свете.'
+},
+{
+url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80',
+caption: 'Историческая застройка эпохи модерна и деревянные дачи Приморского парка.'
+},
+{
+url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
+caption: 'Закат над Балтийским морем у Северного мола — любимое место вечерних прогулок.'
+}
+ ],
+practical: {
+howToGet: 'Перелет через Стамбул, Ереван или Тбилиси до Риги, далее 3 часа на комфортабельном автобусе или поезде вдоль балтийского побережья до Лиепаи.',
+safety: 'Спокойный, ухоженный европейский город с отличной велосипедной инфраструктурой и высоким уровнем личной безопасности.',
+budget: 'Бутик-отель в центре — 65–95 € за ночь, обед в современных балтийских бистро — 14–20 €.',
+bestTime: 'С мая по сентябрь: белые ночи в июне, музыкальные фестивали и свежий морской бриз без изнуряющей жары.'
+},
+content: &lt;p&gt;В 2027 году Лиепая официально носит титул &lt;strong&gt;Культурной столицы Европы&lt;/strong&gt;, но сейчас, на пороге этого события, город переживает свой самый привлекательный период: инфраструктура, музеи и арт-пространства уже обновлены, а туристического ажиотажа еще нет. Расположенная на самом западе Латвии, Лиепая известна как «город, где рождается ветер» — и это место с удивительно свободным, творческим характером.&lt;/p&gt; &lt;h3&gt;Архитектурный контраст: от югендстиля до Каросты&lt;/h3&gt; &lt;p&gt;Прогулка по Лиепае напоминает путешествие во времени. В центре сохранилось более семидесяти зданий в стиле модерн (югендстиль), спроектированных знаменитым архитектором Паулем Максом Берчи, а рядом с Приморским парком прячутся резные деревянные виллы конца XIX века. Совершенно иная атмосфера царит в районе Кароста — бывшем закрытом военном городке царской, а затем советской эпохи. Сегодня полуразрушенные форты, уходящие прямо в волны Балтики, превратились в масштабную галерею стрит-арта и локацию для современного искусства.&lt;/p&gt; &lt;h3&gt;Пляж, награжденный «Голубым флагом», и янтарный берег&lt;/h3&gt; &lt;p&gt;Главное природное сокровище Лиепаи — ее пляж шириной до 80 метров с мельчайшим светлым песком, отделенный от города полосой сосновых дюн. Даже в июле здесь легко отойти на двести метров от центрального входа и оказаться наедине с морем. После штормов на берег до сих пор выбрасывает кусочки балтийского янтаря.&lt;/p&gt; &lt;h3&gt;Культурная программа 2027 и акустика «Большого янтаря»&lt;/h3&gt; &lt;p&gt;Сердце музыкальной жизни города — концертный зал «Большой янтарь» (Lielais dzintars), здание которого само по себе является шедевром современной архитектуры. В преддверии и в течение 2027 года здесь проходят камерные концерты, выставки дизайна и гастрономические резиденции новой северной кухни, где главную роль играют балтийская треска, облепиха и ржаной хлеб.&lt;/p&gt;
+},
+{
+id: 5,
+category: 'places2027',
+categoryName: 'Места 2027 года',
+country: 'Уругвай',
+location: 'Пунта-дель-Дьябло (департамент Роча)',
+title: 'Уругвай и рыбацкий поселок Пунта-дель-Дьябло: самая спокойная страна Южной Америки',
+subtitle: 'Высочайший индекс безопасности в регионе, 90 дней без визы для россиян, океанские волны, семейные винодельни и философия неспешной жизни.',
+readTime: '8 мин чтения',
+safetyScore: 9.5,
+quietScore: '9.6 / 10',
+visaFree: true,
+budgetSegment: false,
+budgetTag: 'от 175 000 ₽ / нед.',
+bestSeason: 'Ноябрь — Апрель',
+coverImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+caption: 'Широкие океанские пляжи Пунта-дель-Дьябло на атлантическом побережье Уругвая.'
+},
+{
+url: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=80',
+caption: 'Семейные винодельни Уругвая, прославившиеся сортом Таннат и экологичным подходом.'
+},
+{
+url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80',
+caption: 'Деревянные домики среди песчаных дюн и отсутствие многоэтажной застройки.'
+}
+ ],
+practical: {
+howToGet: 'Перелет из Москвы со стыковкой в Дубае, Дохе или Стамбуле до Сан-Паулу или Буэнос-Айреса, далее короткий рейс или паром до Монтевидео и 4 часа на комфортабельном автобусе в Пунта-дель-Дьябло.',
+safety: 'Уругвай стабильно занимает 1-е место в Южной Америке по индексу миролюбия (Global Peace Index), уровню демократии и личной безопасности.',
+budget: 'Аренда деревянного бунгало у океана — 70–110 $ в сутки, ужин с морепродуктами и бокалом уругвайского Танната — 20–28 $.',
+bestTime: 'С ноября по апрель — южное лето, океан прогревается, а в поселке открыты все ремесленные лавки и серф-школы.'
+},
+content: &lt;p&gt;Когда речь заходит о Южной Америке, многие опасаются уличной преступности и хаоса мегаполисов. Уругвай — полная противоположность этим стереотипам. Эту небольшую страну между Бразилией и Аргентиной называют «Южноамериканской Швейцарией»: здесь высокий уровень жизни, спокойные, образованные люди, безупречная экология и безвизовый въезд для граждан России на срок до 90 дней.&lt;/p&gt; &lt;h3&gt;Пунта-дель-Дьябло: деревня, где время замедляется&lt;/h3&gt; &lt;p&gt;В 290 километрах к востоку от Монтевидео, почти у самой границы с Бразилией, спрятан рыбацкий поселок Пунта-дель-Дьябло («Мыс Дьявола»). Несмотря на грозное название, которое дали месту моряки прошлого из-за скалистых рифов, сегодня это одно из самых умиротворяющих мест на планете. Здесь нет асфальтированных проспектов и сетевых отелей — только песчаные улочки, яркие деревянные дома в сосновых рощах и три огромные бухты Атлантического океана.&lt;/p&gt; &lt;h3&gt;Океан, национальный парк Санта-Тереза и виноделие&lt;/h3&gt; &lt;p&gt;Утро в Пунта-дель-Дьябло начинается с наблюдения за рыбаками, вытягивающими лодки на берег со свежим уловом корвины и креветок. Днем можно отправиться пешком или на велосипеде в соседний Национальный парк Санта-Тереза — гигантский заповедник площадью 3000 гектаров с оранжереями, розариями, старинной каменной крепостью XVIII века и совершенно дикими пляжами. А на обратном пути в сторону Монтевидео стоит заехать на небольшие биодинамические винодельни региона Мальдонадо, где производят благородные вина из сорта Таннат.&lt;/p&gt; &lt;h3&gt;Почему 2027 год — лучшее время для поездки&lt;/h3&gt; &lt;p&gt;Мировые тревел-издания уже включили побережье департамента Роча в списки главных направлений 2027 года для осознанного отдыха. Пока сюда добираются в основном сами уругвайцы и аргентинцы, Пунта-дель-Дьябло сохраняет атмосферу богемной, искренней и абсолютно безопасной гавани на краю света.&lt;/p&gt;
+},
+{
+id: 6,
+category: 'places2027',
+categoryName: 'Места 2027 года',
+country: 'Иордания',
+location: 'Аджлун и Умм-Кайс (Северное нагорье)',
+title: 'Северное нагорье Иордании (Аджлун и Умм-Кайс): зеленые холмы вместо пустыни',
+subtitle: 'Вековые дубовые леса, античные руины из черного базальта с видом на Тивериадское озеро и один из самых низких уровней преступности на Ближнем Востоке.',
+readTime: '7 мин чтения',
+safetyScore: 9.3,
+quietScore: '9.4 / 10',
+visaFree: false,
+budgetSegment: false,
+budgetTag: 'от 110 000 ₽ / нед.',
+bestSeason: 'Март — Май, Сентябрь — Ноябрь',
+coverImg: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
+caption: 'Античные колоннады древнего города Гадара (Умм-Кайс) на севере Иордании.'
+},
+{
+url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+caption: 'Заповедные дубовые и фисташковые леса Аджлуна — неожиданная зеленая сторона Ближнего Востока.'
+},
+{
+url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+caption: 'Панорамные закаты над долиной реки Иордан и Галилейским морем.'
+}
+ ],
+practical: {
+howToGet: 'Прямые рейсы Royal Jordanian из Москвы в Амман или стыковки через Шарджу/Дубай/Каир. Из Аммана до Аджлуна — 1 час 15 минут на арендованном авто или такси.',
+safety: 'Иордания известна как «остров стабильности» Ближнего Востока. Северные провинции невероятно гостеприимны, туристы здесь окружены искренним уважением.',
+budget: 'Эко-домик в лесном заповеднике Аджлун — от 85 $ за ночь, единый билет Jordan Pass (включает визу и вход в 40+ памятников) — 99 $.',
+bestTime: 'Весна (март–май), когда холмы покрываются дикими ирисами и маками, и мягкая бархатная осень (сентябрь–ноябрь).'
+},
+content: &lt;p&gt;Для 95% путешественников Иордания ограничивается треугольником «Петра — пустыня Вади-Рам — Мертвое море». Однако стоит поехать на север от Аммана, как ландшафт меняется до неузнаваемости: вместо красных песков перед вами открываются прохладные зеленые холмы, оливковые рощи и реликтовые дубовые леса. К 2027 году именно северный отрезок национальной тропы &lt;strong&gt;Jordan Trail&lt;/strong&gt; становится главным магнитом для ценителей тихого культурного туризма.&lt;/p&gt; &lt;h3&gt;Лесной заповедник Аджлун и крепость XII века&lt;/h3&gt; &lt;p&gt;В горах Аджлуна расположен одноименный природный заповедник, созданный Королевским обществом охраны природы. Здесь можно остановиться в каменных эко-домиках среди вековых вечнозеленых дубов и диких фисташковых деревьев, пройти по маркированным лесным маршрутам и заглянуть в ремесленные мастерские, где местные женщины изготавливают мыло на оливковом масле и каллиграфические гравюры. Над долиной возвышается мощный замок Калат-ар-Рабад, построенный в 1184 году полководцем Саладина — с его башен видна вся долина реки Иордан.&lt;/p&gt; &lt;h3&gt;Умм-Кайс: античная Гадара на перекрестке эпох&lt;/h3&gt; &lt;p&gt;Еще дальше на север, на высоком плато, раскинулись руины греко-римского города Гадара (современный Умм-Кайс). В отличие от белых мраморных колонн Джераша, театры и улицы Умм-Кайса высечены из темного вулканического базальта. Отсюда открывается одна из самых впечатляющих панорам в мире: внизу синеет Тивериадское озеро (Галилейское море), а на горизонте поднимаются Голанские высоты. При этом на территории комплекса вы встретите лишь десяток посетителей.&lt;/p&gt; &lt;h3&gt;Гастрономия севера и чувство защищенности&lt;/h3&gt; &lt;p&gt;В Умм-Кайсе работают социальные гастрономические проекты (например, Beit Al Baraka), где путешественников приглашают на домашний обед из сезонных трав, гранатов и свежевыпеченного хлеба табун. Иорданское гостеприимство здесь ощущается особенно тепло, а уровень уличной безопасности позволяет спокойно путешествовать даже в одиночку.&lt;/p&gt;
+},
+
+// ================= РАЗДЕЛ 3: ГОРОДСКОЙ ТУРИЗМ =================
+{
+id: 7,
+category: 'urban',
+categoryName: 'Городской туризм',
+country: 'Уругвай',
+location: 'Колония-дель-Сакраменто и Монтевидео',
+title: 'Колония-дель-Сакраменто и Монтевидео: уругвайский неспешный урбанизм',
+subtitle: 'Булыжные улочки колониальной эпохи, винтажные автомобили, 22-километровая набережная Рамбла и полная безопасность вечерних прогулок.',
+readTime: '7 мин чтения',
+safetyScore: 9.4,
+quietScore: '9.1 / 10',
+visaFree: true,
+budgetSegment: false,
+budgetTag: 'от 170 000 ₽ / нед.',
+bestSeason: 'Октябрь — Апрель',
+coverImg: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1200&q=80',
+caption: 'Мощеные булыжником улочки исторического квартала Баррио-Историко в Колонии-дель-Сакраменто.'
+},
+{
+url: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80',
+caption: 'Спокойные бульвары, платаны и книжные кофейни Монтевидео.'
+},
+{
+url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80',
+caption: 'Вечерняя набережная Рамбла, где горожане собираются на закате с термосом мате.'
+}
+ ],
+practical: {
+howToGet: 'Прилет в Монтевидео или паром Buquebus из Буэнос-Айреса (всего 1 час 15 минут через залив Ла-Плата прямо в Колонию-дель-Сакраменто).',
+safety: 'Районы Поситос, Пунта-Карретас в Монтевидео и весь исторический центр Колонии максимально безопасны и днем, и поздним вечером.',
+budget: 'Бутик-отель в особняке XVIII века — от 80 $, обед в традиционной паррилье или кафе — 18–25 $.',
+bestTime: 'С октября по апрель: цветущая жакаранда весной и теплые вечера на набережной летом.'
+},
+content: &lt;p&gt;Если Буэнос-Айрес — это страстное танго и бесконечный драйв, то города Уругвая на противоположном берегу залива Ла-Плата — это акустический джаз на виниле и неторопливая беседа за чашкой мате. Связка из крошечной Колонии-дель-Сакраменто и камерной столицы Монтевидео представляет собой эталон человечного, безопасного городского туризма.&lt;/p&gt; &lt;h3&gt;Колония-дель-Сакраменто: музей под открытым небом&lt;/h3&gt; &lt;p&gt;Основанная португальцами в 1680 году и включенная в список Всемирного наследия ЮНЕСКО, Колония сохранила планировку и очарование колониального городка. Здесь кривые улочки вымощены крупным серым булыжником, вдоль одноэтажных домов с черепичными крышами растут старые платаны и жасмин, а у тротуаров припаркованы отреставрированные автомобили 1950-х годов, превращенные в цветочные клумбы или винтажные кафе. Поднимитесь на белый маяк XIX века перед закатом — в это время город окрашивается в теплые медовые тона.&lt;/p&gt; &lt;h3&gt;Монтевидео и феномен набережной Рамбла&lt;/h3&gt; &lt;p&gt;В двух часах езды на автобусе от Колонии лежит Монтевидео — столица, в которой живет половина населения страны, но при этом начисто отсутствует суета мегаполиса. Главная артерия города — &lt;strong&gt;Рамбла&lt;/strong&gt;, непрерывная 22-километровая пешеходная набережная вдоль широкого залива. Каждый вечер сюда выходят тысячи жителей с термосами и калабасами для мате, чтобы просто смотреть на закат, бегать или гулять с собаками. В районах Поситос и Парке-Родо царит атмосфера европейского курорта начала XX века с шедеврами ар-деко и независимыми книжными лавками.&lt;/p&gt; &lt;h3&gt;Городская культура без туристических ловушек&lt;/h3&gt; &lt;p&gt;В Монтевидео приятно зайти в Teatro Solís, заглянуть на утренний фермерский рынок Feria de Tristán Narvaja по воскресеньям и поужинать в камерных ресторанах квартала Сьюдад-Вьеха, зная, что возвращение в отель будет спокойным и безопасным.&lt;/p&gt;
+},
+{
+id: 8,
+category: 'urban',
+categoryName: 'Городской туризм',
+country: 'Канада',
+location: 'Уайтхорс (территория Юкон)',
+title: 'Уайтхорс, Канада: уютная столица Юкона на краю дикой природы',
+subtitle: 'Северное сияние прямо над городскими кварталами, геотермальные горячие источники, галереи искусства коренных народов и дружелюбная атмосфера севера.',
+readTime: '7 мин чтения',
+safetyScore: 9.5,
+quietScore: '9.5 / 10',
+visaFree: false,
+budgetSegment: false,
+budgetTag: 'от 185 000 ₽ / нед.',
+bestSeason: 'Сентябрь — Март (сияние), Июнь — Август',
+coverImg: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80',
+caption: 'Изумрудные всполохи северного сияния над хвойными лесами в окрестностях Уайтхорса.'
+},
+{
+url: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80',
+caption: 'Изумрудные воды реки Юкон и горные хребты на границе городской черты.'
+},
+{
+url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+caption: 'Звездное небо севера и чистейший воздух (по данным ВОЗ — один из самых чистых городов мира).'
+}
+ ],
+practical: {
+howToGet: 'Перелет со стыковками до Ванкувера или Калгари, далее 2,5 часа прямым рейсом Air North (легендарная региональная авиакомпания с теплыми печеньями на борту) до Уайтхорса.',
+safety: 'Уайтхорс — маленький северный город на 30 тысяч жителей, где все знают друг друга, а взаимовыручка является нормой жизни.',
+budget: 'Отель в центре — от 120 $ за ночь, вход в спа-комплекс Eclipse Nordic Hot Springs — около 35 $.',
+bestTime: 'Сентябрь–март для наблюдения за северным сиянием; июнь–август для каякинга по реке Юкон и треккинга.'
+},
+content: &lt;p&gt;Большинство путешественников представляют Канаду по небоскребам Торонто или толпам в национальном парке Банф. Но на северо-западе страны, на берегу могучей реки Юкон, лежит Уайтхорс — город, который Всемирная организация здравоохранения неоднократно признавала обладателем самого чистого воздуха на планете. Это редкий пример столицы целой территории, где через десять минут пешком от центральной улицы начинается бескрайняя тайга.&lt;/p&gt; &lt;h3&gt;Городской комфорт и северное сияние без экспедиций&lt;/h3&gt; &lt;p&gt;Уайтхорс вырос во времена Клондайкской золотой лихорадки 1898 года: в порту до сих пор стоит белоснежный колесный пароход SS Klondike, напоминающий о романтике пионеров севера. Однако современный Уайтхорс — это неожиданно стильный и культурный город. Здесь работают прекрасные кофейни собственной обжарки, независимые галереи резьбы по кости и бивню мамонта, а также культурный центр коренных народов Кванлин Дан. Главное чудо происходит ночью: с сентября по март зеленые и фиолетовые ленты Авроры Бореалис танцуют прямо над городом, а в 20 минутах езды расположены геотермальные бассейны Eclipse Nordic Hot Springs, где можно наблюдать за небом из воды температурой +40 °C.&lt;/p&gt; &lt;h3&gt;Тропа Миллениум и спокойствие Севера&lt;/h3&gt; &lt;p&gt;Вдоль бирюзовой реки Юкон проложена 5-километровая набережная Millennium Trail — идеальное место для утренних прогулок. Здесь нет туристического конвейера: местные жители приветливо здороваются с прохожими, а атмосфера сочетает североамериканский сервис с глубоким уважением к тишине природы.&lt;/p&gt;
+},
+{
+id: 9,
+category: 'urban',
+categoryName: 'Городской туризм',
+country: 'Китай',
+location: 'Чэнду и Чунцин (Сычуань)',
+title: 'Чэнду и Чунцин, Китай: мегаполисы будущего, панды и прямой путь без толп европейских туристов',
+subtitle: 'Развитие прямого и безвизового авиасообщения, образцовая городская безопасность 24/7, чайные сады с пандами и футуристический многоуровневый урбанизм.',
+readTime: '8 мин чтения',
+safetyScore: 9.7,
+quietScore: '8.7 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 88 000 ₽ / нед.',
+bestSeason: 'Март — Май, Сентябрь — Ноябрь',
+coverImg: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80',
+caption: 'Многоуровневая архитектура и вечерние огни Чунцина на слиянии рек Янцзы и Цзялинцзян.'
+},
+{
+url: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1200&q=80',
+caption: 'Большая панда в бамбуковом заповеднике провинции Сычуань близ Чэнду.'
+},
+{
+url: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=80',
+caption: 'Традиционные бамбуковые чайные дома в Народном парке Чэнду — эпицентр неспешной жизни.'
+}
+ ],
+practical: {
+howToGet: 'Прямые рейсы из Москвы и регионов в Чэнду и Чунцин (Sichuan Airlines, Air China). Между городами курсируют скоростные поезда — всего 1 час 15 минут в пути.',
+safety: 'Китайские мегаполисы имеют один из самых низких уровней уличной преступности в мире: гулять с камерой или смартфоном абсолютно безопасно даже в 3 часа ночи.',
+budget: 'Стильный отель 4* в центре — 45–65 $ за ночь, обед из 4–5 блюд в локальном ресторане — 8–12 $, скоростной поезд — 20 $.', bestTime: 'Весна (март–май) и осень (сентябрь–ноябрь) — мягкое тепло без летней влажной жары.' }, content:
+<p>В 2026 году западный Китай стал настоящим открытием для российских путешественников. Благодаря расширению прямых рейсов и упрощению визовых и транзитных правил (включая безвизовый транзит до 240 часов и групповые/туристические программы), связка <strong>Чэнду + Чунцин</strong> позволяет увидеть Китай будущего без западных туристических групп, которые до сих пор концентрируются в Пекине и Шанхае.</p>
+<h3>Чэнду: столица расслабленности и бамбуковых чайных</h3>
+<p>Чэнду в Китае называют городом, откуда не хочется уезжать. Несмотря на 20-миллионное население, темп жизни здесь поразительно неспешный. В Народном парке (Renmin Park) под сенью плакучих ив и бамбука горожане часами сидят в плетеных креслах за пиалой жасминового чая и играют в маджонг. Утром отсюда всего 30 минут до Научно-исследовательского центра разведения больших панд — приходите к открытию в 07:30, чтобы увидеть панд за завтраком в тишине бамбуковой рощи.</p>
+<h3>Чунцин: трехмерный город из научной фантастики</h3>
+<p>Всего 75 минут на поезде-пуле — и вы попадаете в Чунцин, построенный на крутых горных склонах у слияния рек Янцзы и Цзялинцзян. Это город-лабиринт, где площадь 1-го этажа одного здания может оказаться на уровне 22-го этажа соседнего, а поезда монорельса бесшумно проходят сквозь жилые высотки на станции Лицзыба. Вечером набережные и подвесные мосты озаряются мягкой подсветкой, создавая эстетику живого киберпанка.</p>
+<h3>Безопасность и гастрономическая культура</h3>
+<p>Чэнду и Чунцин — признанные гастрономические столицы ЮНЕСКО. Помимо знаменитого острого хот-пота, здесь множество деликатных блюд из грибов, овощей и тофу. А главное — идеальная чистота, понятная навигация метро на английском и стопроцентная безопасность в любое время суток.</p>
+`
+},
+
+// ================= РАЗДЕЛ 4: ПЛЯЖНЫЙ ТУРИЗМ =================
+{
+id: 10,
+category: 'beach',
+categoryName: 'Пляжный туризм',
+country: 'Китай',
+location: 'Бэйдайхэ (провинция Хэбэй)',
+title: 'Бэйдайхэ, Китай: спокойное побережье Желтого моря и термальные источники',
+subtitle: 'Доступная и безопасная альтернатива переполненным тропическим курортам: широкие песчаные пляжи в окружении сосен, термальные спа и свежайшие морепродукты.',
+readTime: '6 мин чтения',
+safetyScore: 9.6,
+quietScore: '9.0 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 72 000 ₽ / нед.',
+bestSeason: 'Май — Октябрь',
+coverImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+caption: 'Широкая полоса мелкого золотистого песка на побережье Бохайского залива Желтого моря.'
+},
+{
+url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+caption: 'Природные термальные источники и парки сосновых вилл вдоль береговой линии.'
+},
+{
+url: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80',
+caption: 'Место Шаньхайгуань («Голова Старого Дракона»), где Великая Китайская стена уходит прямо в море.'
+}
+ ],
+practical: {
+howToGet: 'Прямой рейс из Москвы или городов Сибири/Дальнего Востока в Пекин, далее всего 1 час 50 минут на скоростном поезде с Восточного вокзала Пекина прямо до станции Бэйдайхэ.',
+safety: 'Историческая курортная резиденция с образцовым порядком, ухоженными парками и полным отсутствием агрессивных зазывал.',
+budget: 'Отель у моря или в сосновом парке — 40–60 .',
+bestTime: 'Май–июнь и сентябрь–октябрь — солнечная погода, теплое море и минимум отдыхающих (в июле–августе приезжают внутренние туристы).'
+},
+content: &lt;p&gt;Если мысль о влажных тропиках и многочасовом перелете на юг не вдохновляет, обратите внимание на Бэйдайхэ — элегантный приморский район города Циньхуандао на берегу Бохайского залива Желтого моря. С конца XIX века это место развивалось как тихий дачный курорт для дипломатов и интеллигенции, благодаря чему здесь сохранились тенистые сосновые парки, малоэтажные виллы с красными черепичными крышами и 10-километровая полоса чистых песчаных пляжей.&lt;/p&gt; &lt;h3&gt;Море, сосны и отсутствие высотных муравейников&lt;/h3&gt; &lt;p&gt;В отличие от застроенных небоскребами пляжей Саньи, в Бэйдайхэ действует строгий высотный регламент. Променад проходит вдоль парков «Тигровый камень» и «Гнездо голубки», где рано утром на рассвете над морем собираются фотографы и любители тайцзицюань. Вход в воду здесь пологий, песок мягкий и золотистый, а морской воздух смешивается с ароматом хвои.&lt;/p&gt; &lt;h3&gt;Термальные источники и край Великой стены&lt;/h3&gt; &lt;p&gt;Главный бонус региона — геотермальные комплексы с минеральной водой, богатой радоном и метакремниевой кислотой: после прогулок у моря можно провести вечер в открытых горячих купелях среди бамбука. А всего в 30 минутах езды находится Шаньхайгуань и мыс Лаолунтоу («Голова Старого Дракона») — единственное место, где Великая Китайская стена спускается с гор и уходит прямо в волны Желтого моря.&lt;/p&gt;
+},
+{
+id: 11,
+category: 'beach',
+categoryName: 'Пляжный туризм',
+country: 'Вьетнам',
+location: 'Полуостров Сон Тра и бухты Дананга',
+title: 'Полуостров Сон Тра и тихие бухты Дананга, Вьетнам: океан без суеты Нячанга',
+subtitle: 'Безвизовый въезд до 45 дней, безопасные уединенные бухты с коралловыми рифами, заповедные джунгли и идеальный баланс комфорта и природы.',
+readTime: '7 мин чтения',
+safetyScore: 9.2,
+quietScore: '9.1 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 84 000 ₽ / нед.',
+bestSeason: 'Февраль — Август',
+coverImg: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80',
+caption: 'Зеленые холмы заповедного полуострова Сон Тра и спокойная бирюзовая гладь залива.'
+},
+{
+url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+caption: 'Уединенные песчаные бухты у подножия Обезьяньей горы в 15 минутах от центра Дананга.'
+},
+{
+url: 'https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=1200&q=80',
+caption: 'Атмосферные кофейни с видом на море и соседний старинный городок Хойан.'
+}
+ ],
+practical: {
+howToGet: 'Перелет из РФ до Хошимина (прямой Аэрофлот) или через Китай/Ближний Восток прямо в аэропорт Дананга. Гражданам РФ виза не требуется до 45 дней.',
+safety: 'Дананг признан самым благоустроенным и безопасным городом Вьетнама с широкими тротуарами, чистыми набережными и доброжелательной атмосферой.',
+budget: 'Бутик-отель в 100 метрах от пляжа — 35–55 .',
+bestTime: 'С февраля по август — сухой сезон, спокойное прозрачное море и легкий океанский бриз.'
+},
+content: &lt;p&gt;Пока пакетные чартеры заполняют отели Нячанга и Фукуока, центральное побережье Вьетнама в районе Дананга предлагает совсем другое качество отдыха. Прикрытый с севера зеленым горным полуостровом Сон Тра, этот регион сочетает бесконечные широкие пляжи, современную городскую эстетику и дикие тропические бухты в десяти минутах езды от кофейни со спешелти-кофе.&lt;/p&gt; &lt;h3&gt;Заповедник Сон Тра и секретные бухты&lt;/h3&gt; &lt;p&gt;Полуостров Сон Тра (Обезьянья гора) — это 4000 гектаров охраняемых приморских джунглей. Вдоль извилистой панорамной дороги спрятаны камерные бухты Бай Бут, Бай Ранг и Бай Нам, где огромные гранитные валуны обрамляют чистейшую воду с живыми кораллами. Рано утром на ветвях баньянов здесь можно увидеть редчайших красноногих тонкотелых обезьян — один из самых красивых видов приматов на Земле. На южном склоне полуострова возвышается белоснежная 67-метровая статуя Леди Будды у пагоды Линь Ынг, откуда вся береговая линия видна как на ладони.&lt;/p&gt; &lt;h3&gt;Близость к старинному Хойану и Мраморным горам&lt;/h3&gt; &lt;p&gt;Главное преимущество локации — отсутствие изоляции. Утром вы плаваете в тихой бухте Сон Тра, днем исследуете пещерные святилища Мраморных гор, а вечером отправляетесь на 25 минут южнее в Хойан — город желтых купеческих домов XVIII века, где по вечерам вдоль реки зажигают тысячи шелковых фонарей.&lt;/p&gt;
+},
+{
+id: 12,
+category: 'beach',
+categoryName: 'Пляжный туризм',
+country: 'Уругвай',
+location: 'Пунта-дель-Эсте и дикие пляжи Рочи',
+title: 'Пунта-дель-Эсте и дикие пляжи Рочи, Уругвай: атлантический бриз Южного полушария',
+subtitle: 'Бесконечные песчаные косы, колонии морских львов на острове Лобос, арт-музеи среди дюн и европейский уровень комфорта и безопасности.',
+readTime: '7 мин чтения',
+safetyScore: 9.5,
+quietScore: '9.3 / 10',
+visaFree: true,
+budgetSegment: false,
+budgetTag: 'от 180 000 ₽ / нед.',
+bestSeason: 'Декабрь — Март',
+coverImg: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80',
+caption: 'Атлантическое побережье департамента Роча: километры нетронутого песка и океанский прибой.'
+},
+{
+url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=80',
+caption: 'Встреча тихого залива Плайя-Манса и океанских волн Плайя-Брава на полуострове Пунта-дель-Эсте.'
+},
+{
+url: 'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1200&q=80',
+caption: 'Уединенные лагуны Гарсон и Хосе Игнасио с минималистичной архитектурой.'
+}
+ ],
+practical: {
+howToGet: 'Перелет в Монтевидео, далее 2 часа на комфортабельном автобусе или арендованном авто по живописной трассе Ruta Interbalnearia вдоль берега.',
+safety: 'Регион отличается безупречным порядком, чистейшими пляжами и спокойной, интеллигентной публикой.',
+budget: 'Отель или апартаменты в районе Хосе Игнасио / Ла-Барра — от 95 .',
+bestTime: 'С декабря по март — пик южного лета с солнечными днями и освежающим атлантическим бризом.'
+},
+content: &lt;p&gt;Побережье Уругвая от Пунта-дель-Эсте до департамента Роча — это антипод переполненных средиземноморских ривьер. Здесь простор измеряется десятками километров свободного песка, а архитектурный вкус задают известные художники и дизайнеры, построившие здесь свои летние резиденции.&lt;/p&gt; &lt;h3&gt;Два характера океана и морские львы&lt;/h3&gt; &lt;p&gt;Полуостров Пунта-дель-Эсте географически разделяет две стихии: с западной стороны раскинулся спокойный и теплый пляж Плайя-Манса («Тихий»), идеальный для долгого плавания, а с восточной — океанский Плайя-Брава («Дикий») с бодрящим прибоем и знаменитой скульптурой «Рука» чилийского художника Марио Ираррасабаля. Из местного яхтенного порта всего 40 минут на катере до острова Исла-де-Лобос, где обитает крупнейшая в Западном полушарии колония южноамериканских морских львов — более 200 тысяч особей, за которыми можно наблюдать с берега на расстоянии вытянутой руки.&lt;/p&gt; &lt;h3&gt;Хосе Игнасио и заповедные лагуны Рочи&lt;/h3&gt; &lt;p&gt;Двигаясь на восток от Пунта-дель-Эсте через волнистый мост в Ла-Барре, вы попадаете в Хосе Игнасио — крошечный поселок вокруг старого маяка, ставший меккой ценителей тихой роскоши и современной архитектуры. Рядом находится знаменитый круглый мост через лагуну Гарсон, спроектированный Рафаэлем Виньоли специально для того, чтобы водители замедляли скорость и любовались птицами, обитающими в лагуне. Дальше начинаются заповедные пляжи департамента Роча — Ла-Педрера и Кабо-Полонио, где по ночам над океаном сияет Млечный Путь без единого блика светового загрязнения.&lt;/p&gt;
+},
+
+// ================= РАЗДЕЛ 5: БЮДЖЕТНЫЙ ТУРИЗМ ИЗ РОССИИ СЕГОДНЯ =================
+{
+id: 13,
+category: 'budget2026',
+categoryName: 'Бюджетный туризм из России',
+country: 'Обзор стран (2026–2027)',
+location: 'Вьетнам, Китай, Узбекистан, Грузия, Армения, Египет, Абхазия',
+title: 'Большой гид: куда и как бюджетно слетать из России в 2026–2027 году',
+subtitle: 'Подробный разбор актуальных направлений, лайфхаки по стыковкам и чартерам, правила провоза валюты и карт, а также честная таблица расходов на неделю отдыха.',
+readTime: '11 мин чтения',
+safetyScore: 9.2,
+quietScore: '8.9 / 10',
+visaFree: true,
+budgetSegment: true,
+budgetTag: 'от 45 000 ₽ / нед.',
+bestSeason: 'Круглый год (по выбору региона)',
+coverImg: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{
+url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+caption: 'Юго-Восточная Азия (Вьетнам и Китай) в 2026–2027 гг. предлагает лучшее соотношение цены и качества сервиса.'
+},
+{
+url: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80',
+caption: 'Ближнее зарубежье (Грузия, Армения, Узбекистан) — доступная логистика без виз и языкового барьера.'
+},
+{
+url: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1200&q=80',
+caption: 'Красное море в межсезонье и спокойные бухты Марса-Алама — бюджетное солнце зимой.'
+}
+ ],
+practical: {
+howToGet: 'Используйте хабы Китая (Пекин, Чэнду, Гуанчжоу) и Ближнего Востока (Шарджа, Дубай, Манама), а также прямые рейсы из регионов РФ в Ереван, Ташкент, Самарканд и Кутаиси.',
+safety: 'Все страны из обзора безопасны для самостоятельных путешественников при соблюдении базовой осмотрительности и оформлении туристической страховки.',
+budget: 'От 45 000 ₽ за неделю в Абхазии/Армении до 85 000–95 000 ₽ за полноценный отпуск во Вьетнаме или Китае с перелетом.',
+bestTime: 'Осень и весна — для Узбекистана, Грузии, Армении и Египта; февраль–август — для центрального Вьетнама; май–октябрь — для Бэйдайхэ и Абхазии.'
+},
+isBudgetGuide: true,
+content: `
+<p>В 2026–2027 годах география доступных путешествий из России окончательно перестроилась: на смену привычным европейским лоукостерам пришли прямые рейсы в Азию, расширенная маршрутная сеть китайских перевозчиков и комфортные перелеты в страны Закавказья и Центральной Азии. Главное правило бюджетного путешественника сегодня — выбирать локации, где основные траты (жилье, транспорт, еда) внутри страны стоят недорого, а перелет можно оптимизировать за счет правильных стыковок.</p>
+
+<h3>1. Обзор актуальных направлений без удара по бюджету</h3>
+<p><strong>Вьетнам (Дананг, Фантьет, Нячанг):</strong> Безвизовый въезд до 45 дней делает страну фаворитом для отпуска у океана. Вне пиковых новогодних дат билеты со стыковкой в Китае (через Чэнду, Шанхай или Гуанчжоу) обходятся в 48 000 – 58 000 ₽ туда-обратно, при этом проживание в отличном бутик-отеле стоит от 2 500 ₽ в сутки, а полноценный ужин со свежими морепродуктами — около 800 ₽.</p>
+<p><strong>Китай (Бэйдайхэ, Хайнань, Чэнду):</strong> Китайские авиакомпании активно субсидируют рейсы из Москвы, Санкт-Петербурга, Екатеринбурга, Иркутска и Владивостока. На Хайнань действует безвизовый въезд для граждан РФ при прямом прилете, а в Бэйдайхэ на Желтом море или в Чэнду легко добраться прямым рейсом до Пекина/Чэнду. Внутри страны поразительно дешевые скоростные поезда и качественное питание.</p>
+<p><strong>Узбекистан (Самарканд, Бухара, Хива):</strong> Идеальный вариант на 5–7 дней весной или осенью. Без визы, с прямыми рейсами из десятков городов России, скоростными поездами «Афросиаб», высочайшей безопасностью и легендарным гостеприимством. Бюджет на месте редко превышает 3 500 – 4 500 ₽ в день на человека с учетом бутик-отелей в старом городе.</p>
+<p><strong>Грузия и Армения:</strong> Направления для коротких перезагрузок. В Армении (Дилижан, оз. Севан, Татев) принимают карты «Мир» в ряде банкоматов и терминалов, а перелет занимает около 3,5 часов. В Грузии (Сванетия, Кахетия, Батуми в бархатный сезон) выгодно арендовать семейные гестхаусы с домашней кухней.</p>
+<p><strong>Египет вне пика (Марса-Алам и Дахаб) и Абхазия:</strong> В мае–июне или в ноябре турпакеты на Красное море зачастую дешевле самостоятельного перелета (от 55 000 ₽ на человека с проживанием). А для тихого летнего отдыха у Черного моря без загранпаспорта подойдет восточная Абхазия (Кындыг с термальными источниками, Новый Афон и Сухум).</p>
+
+<h3>2. Лайфхаки по покупке авиабилетов в 2026–2027 гг.</h3>
+<p>• <strong>Китайские стыковки с выходом в город:</strong> Билеты в Юго-Восточную Азию через Чэнду, Пекин или Шанхай часто на 30–40% дешевле прямых рейсов. При пересадке от 8 часов многие авиакомпании предоставляют бесплатный транзитный отель, а безвизовый транзит до 240 часов позволяет превратить стыковку в мини-путешествие.<br>
+• <strong>Правило вторника и раннего бронирования:</strong> На направления в Узбекистан, Армению и Грузию самые выгодные тарифы открываются за 6–8 недель до вылета с отправлением во вторник или среду.<br>
+• <strong>Сравнение «регулярка + отель» против пакетного тура:</strong> Для Хайнаня и Египта всегда проверяйте стоимость пакетных туров за 5–10 дней до вылета — блоки мест на чартерах позволяют туроператорам продавать перелет с отелем дешевле стоимости одного авиабилета.</p>
+
+<h3>3. Нюансы оплаты за границей</h3>
+<p>• <strong>Наличные нового образца:</strong> В Азии, Египте и Закавказье берите доллары США выпуска <strong>не старше 2013 года</strong> (так называемые «синие» купюры без штампов и надрывов) — их меняют по максимальному курсу.<br>
+• <strong>Карты и приложения:</strong> Карты российских банков платежной системы UnionPay работают не во всех странах и банкоматах, поэтому надежнее всего иметь связку из наличной валюты + зарубежной карты Visa/Mastercard (Казахстан, Киргизия, Армения, Беларусь) для бронирования отелей и такси. В Китае обязательно установите приложение <strong>Alipay</strong> — к нему привязываются зарубежные карты, что позволяет платить по QR-коду даже уличным торговцам.</p>
+`
+}
+];
+
+// Состояние фильтров приложения
+let currentState = {
+category: 'all',
+searchQuery: '',
+visaFree: false,
+budget: false,
+topSafety: false
+};
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', () => {
+renderArticles();
+calculateTripBudget();
+setupNavigationListeners();
+});
+
+// Настройка обработчиков навигации и поиска
+function setupNavigationListeners() {
+// Клик по кнопкам категорий в десктопном и мобильном меню
+document.querySelectorAll('.nav-pill').forEach(btn => {
+btn.addEventListener('click', (e) => {
+const cat = e.currentTarget.getAttribute('data-cat');
+setCategory(cat);
+});
+});
+
+// Поиск в реальном времени
+const searchInput = document.getElementById('search-input');
+searchInput.addEventListener('input', (e) => {
+currentState.searchQuery = e.target.value.trim().toLowerCase();
+renderArticles();
+});
+
+// Мобильная кнопка меню прокручивает к навигации/фильтрам
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+document.getElementById('articles-explorer').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Закрытие модального окна по клавише Escape
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+closeArticleModal();
+}
+});
+}
+
+// Выбор категории
+function setCategory(cat) {
+currentState.category = cat;
+
+// Обновление стилей активных вкладок
+document.querySelectorAll('.nav-pill').forEach(btn => {
+const btnCat = btn.getAttribute('data-cat');
+if (btnCat === cat) {
+btn.classList.remove('bg-sand', 'text-charcoal', 'text-terracotta');
+btn.classList.add('bg-pine', 'text-ivory', 'shadow-sm');
+} else {
+btn.classList.remove('bg-pine', 'text-ivory', 'shadow-sm');
+if (btn.closest('#mobile-nav')) {
+btn.classList.add('bg-sand');
+}
+if (btnCat === 'budget2026') {
+btn.classList.add('text-terracotta');
+} else {
+btn.classList.add('text-charcoal');
+}
+}
+});
+
+// Показ/обновление баннера категории
+const banner = document.getElementById('category-banner');
+if (cat !== 'all' && CATEGORIES[cat]) {
+banner.classList.remove('hidden');
+document.getElementById('cat-badge').textContent = CATEGORIES[cat].badge;
+document.getElementById('cat-title').textContent = CATEGORIES[cat].title;
+document.getElementById('cat-desc').textContent = CATEGORIES[cat].desc;
+} else {
+banner.classList.add('hidden');
+}
+
+renderArticles();
+}
+
+// Переход к категории с плавной прокруткой
+function selectCategoryAndScroll(cat) {
+setCategory(cat);
+document.getElementById('articles-explorer').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Переключение фильтров-чипов
+function toggleAttributeFilter(filterKey) {
+currentState[filterKey] = !currentState[filterKey];
+const btnMap = {
+visaFree: 'filter-visafree',
+budget: 'filter-budget',
+topSafety: 'filter-topsafety'
+};
+const btn = document.getElementById(btnMap[filterKey]);
+if (currentState[filterKey]) {
+btn.classList.remove('bg-ivory', 'text-charcoal', 'border-sandDark');
+btn.classList.add('bg-pine', 'text-ivory', 'border-pine');
+} else {
+btn.classList.remove('bg-pine', 'text-ivory', 'border-pine');
+btn.classList.add('bg-ivory', 'text-charcoal', 'border-sandDark');
+}
+renderArticles();
+}
+
+// Сброс всех фильтров
+function resetFilters() {
+currentState = {
+category: 'all',
+searchQuery: '',
+visaFree: false,
+budget: false,
+topSafety: false
+};
+document.getElementById('search-input').value = '';
+document.querySelectorAll('.filter-chip').forEach(btn => {
+btn.classList.remove('bg-pine', 'text-ivory', 'border-pine');
+btn.classList.add('bg-ivory', 'text-charcoal', 'border-sandDark');
+});
+setCategory('all');
+}
+
+// Отрисовка сетки карточек статей
+function renderArticles() {
+const grid = document.getElementById('articles-grid');
+const emptyState = document.getElementById('empty-state');
+const counter = document.getElementById('results-counter');
+
+const filtered = ARTICLES.filter(article => {
+// Фильтр по разделу
+if (currentState.category !== 'all' && article.category !== currentState.category) {
+return false;
+}
+// Фильтр по безвизу
+if (currentState.visaFree && !article.visaFree) {
+return false;
+}
+// Фильтр по бюджетному сегменту
+if (currentState.budget && !article.budgetSegment) {
+return false;
+}
+// Фильтр по высокой безопасности
+if (currentState.topSafety && article.safetyScore < 9.2) {
+return false;
+}
+// Поисковый запрос
+if (currentState.searchQuery) {
+const haystack = ${article.title} ${article.subtitle} ${article.country} ${article.location} ${article.categoryName}`.toLowerCase();
+if (!haystack.includes(currentState.searchQuery)) {
+return false;
+}
+}
+return true;
+});
+
+counter.textContent = Показано:${filtered.length} ${getArticleWord(filtered.length)};
+
+if (filtered.length === 0) {
+grid.innerHTML = '';
+emptyState.classList.remove('hidden');
+return;
+}
+
+emptyState.classList.add('hidden');
+grid.innerHTML = filtered.map((article, idx) => {
+// Специальная широкая карточка для большого бюджетного гида, если он в списке
+const isFeaturedGuide = article.isBudgetGuide && (currentState.category === 'budget2026' || filtered.length === 1);
+const colSpanClass = isFeaturedGuide ? 'md:col-span-2 lg:col-span-3' : '';
+
+return &lt;article onclick="openArticleById(${article.id})"
+style="animation-delay: {colSpanClass}">
+<div>
+<!-- Фотография карточки -->
+<div class="relative {article.coverImg}"
+alt="{encodeURIComponent(article.country)}';"
+class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
+
+<!-- Бейдж категории сверху -->
+<div class="absolute top-4 left-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-ivory/95 backdrop-blur-sm text-pine text-[11px] font-semibold shadow-sm">
+{article.visaFree ? '<span class="px-2.5 py-1 rounded-full bg-pine/90 text-ivory text-[11px] font-medium">Без визы</span>' : ''}
+</div>
+
+<!-- Индекс безопасности и локация внизу фото -->
+<div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-ivory text-xs">
+<span class="font-medium flex items-center gap-1.5 drop-shadow">
+<svg class="w-3.5 h-3.5 text-terracotta" fill="currentColor" viewBox="0 0 20 20">
+<path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+</svg>
+{article.safetyScore}/10
+</span>
+</div>
+</div>
+
+<!-- Текстовая часть карточки -->
+<div class="p-6">
+<div class="flex items-center gap-2 text-[11px] text-muted uppercase tracking-wider mb-2">
+<span>{article.readTime}</span>
+</div>
+<h3 class="font-editorial text-xl {article.title}
+</h3>
+<p class="text-sm text-muted leading-relaxed line-clamp-3">
+$`{article.subtitle}
+</p>
+</div>
+</div>
+
+<!-- Нижняя панель карточки -->
+<div class="px-6 pb-6 pt-3 border-t border-sand flex items-center justify-between">
+<div>
+<span class="text-[10px] uppercase tracking-wider text-muted block">Ориентир бюджета</span>
+<span class="text-xs font-semibold text-pine">${article.budgetTag}&lt;/span&gt; &lt;/div&gt; &lt;span class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta group-hover:translate-x-1 transition-transform"&gt; &lt;span&gt;Читать статью&lt;/span&gt; &lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt; &lt;path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /&gt; &lt;/svg&gt; &lt;/span&gt; &lt;/div&gt; &lt;/article&gt;;
+}).join('');
+}
+
+// Склонение слова "статья"
+function getArticleWord(count) {
+const mod10 = count % 10;
+const mod100 = count % 100;
+if (mod10 === 1 && mod100 !== 11) return 'статья';
+if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'статьи';
+return 'статей';
+}
+
+// Открытие полноэкранного ридера статьи
+function openArticleById(id) {
+const index = ARTICLES.findIndex(a => a.id === id);
+if (index === -1) return;
+const article = ARTICLES[index];
+
+const modal = document.getElementById('article-modal');
+const contentContainer = document.getElementById('modal-article-content');
+document.getElementById('modal-category-badge').textContent = article.categoryName;
+
+// Формирование сравнительной таблицы бюджетов специально для 13-й обзорной статьи
+const budgetComparisonTable = article.isBudgetGuide ? &lt;div class="my-8 bg-sand/60 rounded-3xl p-5 sm:p-7 border border-sandDark overflow-x-auto"&gt; &lt;h4 class="font-editorial text-xl font-bold text-pine mb-4"&gt;Сравнительная таблица бюджетов на 7 дней (на 1 человека с перелетом из РФ)&lt;/h4&gt; &lt;table class="w-full text-left border-collapse min-w-[600px]"&gt; &lt;thead&gt; &lt;tr class="border-b border-sandDark text-xs uppercase tracking-wider text-muted"&gt; &lt;th class="py-3 pr-4"&gt;Страна / Курорт&lt;/th&gt; &lt;th class="py-3 px-3"&gt;Виза для РФ&lt;/th&gt; &lt;th class="py-3 px-3"&gt;Перелет туда-обратно&lt;/th&gt; &lt;th class="py-3 px-3"&gt;Отель + еда (7 дн.)&lt;/th&gt; &lt;th class="py-3 pl-3 text-pine"&gt;Итого за неделю&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody class="text-xs sm:text-sm divide-y divide-sandDark/60"&gt; &lt;tr&gt; &lt;td class="py-3.5 pr-4 font-semibold text-pine"&gt;Абхазия (Новый Афон / Кындыг)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;Не нужна (паспорт РФ)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;18 000 – 26 000 ₽&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;24 000 – 32 000 ₽&lt;/td&gt; &lt;td class="py-3.5 pl-3 font-bold text-terracotta"&gt;от 45 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-3.5 pr-4 font-semibold text-pine"&gt;Армения (Ереван + Дилижан)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;Без визы (до 180 дн.)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;24 000 – 32 000 ₽&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;28 000 – 36 000 ₽&lt;/td&gt; &lt;td class="py-3.5 pl-3 font-bold text-terracotta"&gt;от 54 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-3.5 pr-4 font-semibold text-pine"&gt;Узбекистан (Самарканд + Бухара)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;Без визы&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;28 000 – 36 000 ₽&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;25 000 – 34 000 ₽&lt;/td&gt; &lt;td class="py-3.5 pl-3 font-bold text-terracotta"&gt;от 56 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-3.5 pr-4 font-semibold text-pine"&gt;Грузия (Местия / Кахетия)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;Без визы (до 365 дн.)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;30 000 – 38 000 ₽&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;32 000 – 40 000 ₽&lt;/td&gt; &lt;td class="py-3.5 pl-3 font-bold text-terracotta"&gt;от 65 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-3.5 pr-4 font-semibold text-pine"&gt;Египет вне пика (Марса-Алам)&lt;/td&gt; &lt;td class="py-3.5 px-3"&gt;25 $ по прилете</td>
+<td class="py-3.5 px-3">Пакетный тур (All Inc.)</td>
+<td class="py-3.5 px-3">Включено в тур</td>
+<td class="py-3.5 pl-3 font-bold text-terracotta">от 68 000 ₽</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-4 font-semibold text-pine">Китай (Бэйдайхэ / Чэнду)</td>
+<td class="py-3.5 px-3">Безвиз / транзит 240ч</td>
+<td class="py-3.5 px-3">40 000 – 48 000 ₽</td>
+<td class="py-3.5 px-3">30 000 – 38 000 ₽</td>
+<td class="py-3.5 pl-3 font-bold text-terracotta">от 72 000 ₽</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-4 font-semibold text-pine">Вьетнам (Дананг / Сон Тра)</td>
+<td class="py-3.5 px-3">Без визы до 45 дней</td>
+<td class="py-3.5 px-3">50 000 – 58 000 ₽</td>
+<td class="py-3.5 px-3">28 000 – 36 000 ₽</td>
+<td class="py-3.5 pl-3 font-bold text-terracotta">от 82 000 ₽</td>
+</tr>
+</tbody>
+</table>
+</div>
+` : '';
+
+// Галерея из 3 качественных фотографий с подписями и защитой от битых ссылок
+const photosGalleryHTML = &lt;div class="my-8 space-y-6"&gt; &lt;figure class="rounded-3xl overflow-hidden bg-sand border border-sandDark shadow-sm"&gt; &lt;img src="${article.photos[0].url}"
+alt="{encodeURIComponent(article.location)}';"
+class="w-full h-64 sm:h-96 object-cover">
+<figcaption class="px-5 py-3 bg-sand/60 text-xs text-muted italic">
+01 / 03 — $`{article.photos[0].caption}
+</figcaption>
+</figure>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<figure class="rounded-3xl overflow-hidden bg-sand border border-sandDark shadow-sm flex flex-col">
+<img src="${article.photos[1].url}" alt="${article.photos[1].caption}"
+onerror="this.onerror=null;this.src='https://placehold.co/800x600/284D40/FAF8F5?text=${encodeURIComponent(article.country)}';" class="w-full h-56 sm:h-64 object-cover"&gt; &lt;figcaption class="px-4 py-3 bg-sand/60 text-xs text-muted italic flex-1"&gt; 02 / 03 — ${article.photos[1].caption}
+</figcaption>
+</figure>
+<figure class="rounded-3xl overflow-hidden bg-sand border border-sandDark shadow-sm flex flex-col">
+<img src="${article.photos[2].url}" alt="${article.photos[2].caption}"
+onerror="this.onerror=null;this.src='https://placehold.co/800x600/C46D53/FAF8F5?text=Quiet+Horizon';"
+class="w-full h-56 sm:h-64 object-cover">
+<figcaption class="px-4 py-3 bg-sand/60 text-xs text-muted italic flex-1">
+03 / 03 — ${article.photos[2].caption} &lt;/figcaption&gt; &lt;/figure&gt; &lt;/div&gt; &lt;/div&gt;;
+
+contentContainer.innerHTML = &lt;!-- Шапка статьи --&gt; &lt;header class="mb-6"&gt; &lt;div class="flex flex-wrap items-center gap-2 text-xs font-medium text-terracotta uppercase tracking-wider mb-3"&gt; &lt;span&gt;${article.categoryName}</span>
+<span>•</span>
+<span>${article.country} (${article.location})</span>
+<span>•</span>
+<span>${article.readTime}&lt;/span&gt; &lt;/div&gt; &lt;h1 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-pine leading-tight mb-4"&gt; ${article.title}
+</h1>
+<p class="text-base sm:text-lg text-muted leading-relaxed font-normal">
+`${article.subtitle}
+</p>
+</header>
+
+<!-- Ключевые метрики направления -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-sand/70 border border-sandDark mb-6">
+<div>
+<span class="text-[10px] uppercase tracking-wider text-muted block">Индекс безопасности</span>
+<span class="text-sm font-bold text-pine">🛡️ {article.quietScore}</span>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-wider text-muted block">Бюджет на неделю</span>
+<span class="text-sm font-bold text-terracotta">{article.bestSeason}</span>
+</div>
+</div>
+
+<!-- Фотогалерея из 3 фото -->
+$`{photosGalleryHTML}
+
+<!-- Основной экспертный текст статьи -->
+<div class="article-prose">
+`${article.content}
+</div>
+
+<!-- Сравнительная таблица (для 13-й статьи) -->
+$`{budgetComparisonTable}
+
+<!-- Практический блок редакции -->
+<div class="mt-10 bg-pine text-ivory rounded-3xl p-6 sm:p-8">
+<div class="flex items-center gap-2.5 mb-5">
+<span class="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center text-white text-sm font-bold">!</span>
+<h3 class="font-editorial text-2xl font-bold text-ivory">Практический путеводитель: заметки редакции</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+<div class="bg-ivory/10 rounded-2xl p-4 border border-ivory/10">
+<div class="text-xs uppercase tracking-wider text-terracotta font-semibold mb-1">✈️ Как добраться</div>
+<p class="text-sand/90 leading-relaxed text-xs sm:text-sm">${article.practical.howToGet}&lt;/p&gt; &lt;/div&gt; &lt;div class="bg-ivory/10 rounded-2xl p-4 border border-ivory/10"&gt; &lt;div class="text-xs uppercase tracking-wider text-terracotta font-semibold mb-1"&gt;🛡️ Безопасность&lt;/div&gt; &lt;p class="text-sand/90 leading-relaxed text-xs sm:text-sm"&gt;${article.practical.safety}</p>
+</div>
+<div class="bg-ivory/10 rounded-2xl p-4 border border-ivory/10">
+<div class="text-xs uppercase tracking-wider text-terracotta font-semibold mb-1">💳 Бюджет на месте</div>
+<p class="text-sand/90 leading-relaxed text-xs sm:text-sm">${article.practical.budget}&lt;/p&gt; &lt;/div&gt; &lt;div class="bg-ivory/10 rounded-2xl p-4 border border-ivory/10"&gt; &lt;div class="text-xs uppercase tracking-wider text-terracotta font-semibold mb-1"&gt;🗓️ Когда лучше ехать&lt;/div&gt; &lt;p class="text-sand/90 leading-relaxed text-xs sm:text-sm"&gt;${article.practical.bestTime}</p>
+</div>
+</div>
+</div>
+`;
+
+// Настройка кнопок «Предыдущая / Следующая статья»
+const prevIndex = (index - 1 + ARTICLES.length) % ARTICLES.length;
+const nextIndex = (index + 1) % ARTICLES.length;
+
+document.getElementById('prev-article-btn').onclick = () => openArticleById(ARTICLES[prevIndex].id);
+document.getElementById('next-article-btn').onclick = () => openArticleById(ARTICLES[nextIndex].id);
+
+modal.classList.remove('hidden');
+modal.scrollTop = 0;
+document.body.style.overflow = 'hidden';
+}
+
+// Закрытие модального ридера
+function closeArticleModal() {
+const modal = document.getElementById('article-modal');
+modal.classList.add('hidden');
+document.body.style.overflow = '';
+}
+
+// Закрытие при клике по темному фону вокруг статьи
+document.getElementById('article-modal').addEventListener('click', (e) => {
+if (e.target.id === 'article-modal' || e.target.parentElement?.id === 'article-modal') {
+closeArticleModal();
+}
+});
+
+// Интерактивный калькулятор бюджета поездки
+function calculateTripBudget() {
+const destSelect = document.getElementById('calc-dest');
+const selectedOption = destSelect.options[destSelect.selectedIndex];
+const flightPerPerson = Number(selectedOption.getAttribute('data-flight'));
+const dayBasePerPerson = Number(selectedOption.getAttribute('data-day'));
+const visaNote = selectedOption.getAttribute('data-visa');
+const linkedArticleId = Number(selectedOption.getAttribute('data-article'));
+
+const styleMultiplier = Number(document.getElementById('calc-style').value);
+const days = Number(document.getElementById('calc-days').value);
+const people = Number(document.getElementById('calc-people').value);
+
+document.getElementById('calc-days-label').textContent = ${days} $`{getDayWord(days)}`; document.getElementById('calc-people-label').textContent =${people} чел.`;
+
+const totalFlights = flightPerPerson * people;
+// Для 2+ человек проживание на человека немного выгоднее (коэффициент 0.88)
+const occupancyFactor = people > 1 ? 0.88 : 1;
+const totalStay = Math.round((dayBasePerPerson * styleMultiplier * days * people * occupancyFactor) / 500) * 500;
+const grandTotal = totalFlights + totalStay;
+
+document.getElementById('calc-total').textContent = ${grandTotal.toLocaleString('ru-RU')} ₽; document.getElementById('calc-breakdown').textContent =Перелеты: ~${totalFlights.toLocaleString('ru-RU')} ₽ • Проживание и питание: ~${totalStay.toLocaleString('ru-RU')} ₽ • ${visaNote};
+
+const openBtn = document.getElementById('calc-open-article');
+openBtn.onclick = () => openArticleById(linkedArticleId);
+}
+
+function getDayWord(days) {
+const mod10 = days % 10;
+const mod100 = days % 100;
+if (mod10 === 1 && mod100 !== 11) return 'день';
+if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'дня';
+return 'дней';
+}
+
+// Обновление прогресса чек-листа безопасного соло-путешественника
+function updateChecklist() {
+const checkboxes = document.querySelectorAll('#safety-checklist input[type="checkbox"]');
+const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+const total = checkboxes.length;
+
+document.getElementById('checklist-progress').textContent = ${checkedCount} / ${total};
+const doneMsg = document.getElementById('checklist-done-msg');
+if (checkedCount === total) {
+doneMsg.classList.remove('hidden');
+} else {
+doneMsg.classList.add('hidden');
+}
+}
+</script>
+</body>
+</html>
