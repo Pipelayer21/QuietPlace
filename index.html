@@ -123,12 +123,12 @@ transition: 0.18s ease;
 
 /* Hero */
 .hero {
-padding: 36px 0 32px;
+padding: 34px 0 30px;
 border-bottom: 1px solid var(--border);
 }
 .hero-grid {
 display: grid;
-grid-template-columns: 1.2fr 0.95fr;
+grid-template-columns: 1.2fr 0.9fr;
 gap: 28px;
 align-items: center;
 }
@@ -146,7 +146,7 @@ border-radius: 999px;
 margin-bottom: 14px;
 }
 .hero h1 {
-font-size: clamp(1.9rem, 4vw, 2.95rem);
+font-size: clamp(1.9rem, 4vw, 2.9rem);
 color: var(--primary);
 margin-bottom: 14px;
 }
@@ -179,23 +179,26 @@ font-size: 0.8rem;
 color: var(--muted);
 }
 
-.hero-art-card {
+.hero-photo-card {
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: var(--radius);
-padding: 14px;
+padding: 12px;
 box-shadow: var(--shadow);
 }
-.hero-art-card svg {
+.hero-photo-card img {
 width: 100%;
-height: auto;
+height: 230px;
+object-fit: cover;
 display: block;
 border-radius: 12px;
+background: var(--surface-alt);
 }
-.hero-art-caption {
+.hero-photo-caption {
 display: flex;
 justify-content: space-between;
 align-items: center;
+gap: 10px;
 padding-top: 10px;
 font-size: 0.82rem;
 color: var(--muted);
@@ -203,7 +206,7 @@ color: var(--muted);
 
 /* Section Rubrics Showcase */
 .rubrics-block {
-padding: 30px 0 10px;
+padding: 28px 0 10px;
 }
 .rubrics-title {
 font-size: 1.35rem;
@@ -334,15 +337,18 @@ box-shadow: var(--shadow);
 display: flex;
 flex-direction: column;
 }
-.card-art {
+.card-photo-wrap {
 position: relative;
 cursor: pointer;
+height: 175px;
 background: var(--surface-alt);
 border-bottom: 1px solid var(--border);
+overflow: hidden;
 }
-.card-art svg {
+.card-photo-wrap img {
 width: 100%;
-height: 175px;
+height: 100%;
+object-fit: cover;
 display: block;
 }
 .card-tag {
@@ -497,17 +503,16 @@ padding-bottom: 14px;
 border-bottom: 1px solid var(--border);
 }
 
-.article-hero-art {
+.article-hero-photo {
+width: 100%;
+max-height: 340px;
+object-fit: cover;
+display: block;
 border-radius: var(--radius);
-overflow: hidden;
 border: 1px solid var(--border);
 margin-bottom: 24px;
+background: var(--surface-alt);
 box-shadow: var(--shadow);
-}
-.article-hero-art svg {
-width: 100%;
-max-height: 310px;
-display: block;
 }
 
 .article-content {
@@ -531,24 +536,26 @@ margin: 22px 0;
 }
 .article-tip strong { color: var(--primary); display: block; margin-bottom: 4px; }
 
-.art-sketches {
+.art-gallery {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 gap: 14px;
 margin-top: 22px;
 }
-.sketch-card {
+.gallery-card {
 background: var(--bg);
 border: 1px solid var(--border);
 border-radius: 12px;
 overflow: hidden;
 }
-.sketch-card svg {
+.gallery-card img {
 width: 100%;
-height: 130px;
+height: 145px;
+object-fit: cover;
 display: block;
+background: var(--surface-alt);
 }
-.sketch-caption {
+.gallery-caption {
 padding: 10px 12px;
 font-size: 0.82rem;
 color: var(--muted);
@@ -614,27 +621,14 @@ gap: 12px;
 <div class="hero-metrics">
 <div class="metric-item"><strong>13 маршрутов</strong><span>проверенные локации</span></div>
 <div class="metric-item"><strong>5 рубрик</strong><span>от гор до бюджета из РФ</span></div>
-<div class="metric-item"><strong>Мгновенная загрузка</strong><span>без тяжёлых фото</span></div>
+<div class="metric-item"><strong>Лёгкие фото</strong><span>быстрая загрузка в сети</span></div>
 </div>
 </div>
 
-<div class="hero-art-card" aria-hidden="true">
-<svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#E7EFEA" />
-<stop offset="100%" stop-color="#FAF4EC" />
-</linearGradient>
-</defs>
-<rect width="560" height="340" fill="url(#skyGrad)" />
-<circle cx="435" cy="82" r="36" fill="#E8A48C" opacity="0.85" />
-<path d="M0 225 L125 118 L240 205 L355 96 L485 210 L560 165 L560 340 L0 340 Z" fill="#466B5E" />
-<path d="M0 245 L165 155 L295 235 L430 148 L560 232 L560 340 L0 340 Z" fill="#274D41" />
-<path d="M0 278 Q180 250 360 282 T560 270 L560 340 L0 340 Z" fill="#1A362D" />
-<path d="M210 340 Q255 292 238 262 T275 212" fill="none" stroke="#FAF8F5" stroke-width="4" stroke-dasharray="8 6" opacity="0.8" />
-</svg>
-<div class="hero-art-caption">
-<span>Маршрут без перегруженных курортов</span>
+<div class="hero-photo-card">
+<img id="heroPhoto" src="" alt="Спокойный горный пейзаж и маршрут" loading="eager" />
+<div class="hero-photo-caption">
+<span>Компактные кадры + авто-резерв ИИ</span>
 <strong>Сезон 2026–2027</strong>
 </div>
 </div>
@@ -754,7 +748,7 @@ gap: 12px;
 <div class="article-stats" id="artStats"></div>
 </div>
 
-<div class="article-hero-art" id="artHeroIllustration"></div>
+<img id="artHeroPhoto" class="article-hero-photo" src="" alt="" />
 
 <div class="article-content">
 <div id="artBody"></div>
@@ -764,8 +758,8 @@ gap: 12px;
 <span id="artTipText"></span>
 </div>
 
-<h3 style="color:var(--primary);margin-top:20px;">Схематические карточки маршрута</h3>
-<div class="art-sketches" id="artSketches"></div>
+<h3 style="color:var(--primary);margin-top:20px;">Подборка кадров по теме маршрута</h3>
+<div class="art-gallery" id="artGallery"></div>
 </div>
 
 <div class="article-bottom-nav">
@@ -778,70 +772,46 @@ gap: 12px;
 
 <footer>
 <div class="container footer-inner">
-<span>ТИХИЙ ГОРИЗОНТ — лёгкий путеводитель без лишнего трафика</span>
+<span>ТИХИЙ ГОРИЗОНТ — лёгкие фото и ИИ-резерв малого формата</span>
 <button type="button" class="btn-secondary" id="scrollTopBtn">↑ Наверх</button>
 </div>
 </footer>
 
 <script>
 (function () {
-function getThemeSvg(theme, variant) {
-var v = variant || 1;
-if (theme === 'mountains') {
-var sunX = v === 1 ? 430 : (v === 2 ? 140 : 300);
-var sky = v === 2 ? '#EFE6DC' : '#E5EFEA';
-return (
-'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
-'<rect width="600" height="260" fill="' + sky + '"/>' +
-'<circle cx="' + sunX + '" cy="66" r="28" fill="#D98268" opacity="0.85"/>' +
-'<path d="M0 190 L140 85 L270 175 L410 72 L545 170 L600 135 L600 260 L0 260 Z" fill="#476D5F"/>' +
-'<path d="M0 215 L195 125 L335 205 L475 118 L600 198 L600 260 L0 260 Z" fill="#23483C"/>' +
-'<path d="M132 92 L140 85 L152 95 L142 98 Z M400 80 L410 72 L422 83 L411 85 Z" fill="#FAF8F5"/>' +
-'</svg>'
-);
+// Компактные бесплатные фото (w=520, q=60) + ИИ-генерация малого размера (512x320) как резерв
+function smallPhoto(photoId) {
+return 'https://images.unsplash.com/photo-' + photoId + '?auto=format&fit=crop&w=520&q=60';
 }
-if (theme === 'sea') {
-var sunPos = v === 1 ? 450 : (v === 2 ? 170 : 320);
-var skySea = v === 3 ? '#F4E5DC' : '#E3EEF2';
-return (
-'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
-'<rect width="600" height="260" fill="' + skySea + '"/>' +
-'<circle cx="' + sunPos + '" cy="68" r="26" fill="#E39774"/>' +
-'<path d="M0 145 Q150 132 300 145 T600 145 L600 260 L0 260 Z" fill="#2B5B6C"/>' +
-'<path d="M0 182 Q160 168 320 182 T600 182 L600 260 L0 260 Z" fill="#1F4654"/>' +
-'<path d="M0 218 Q220 202 420 220 T600 215 L600 260 L0 260 Z" fill="#E6D7C3"/>' +
-'<path d="M85 162 Q120 156 155 162 M340 168 Q380 162 420 168" stroke="#FAF8F5" stroke-width="3" fill="none" opacity="0.7"/>' +
-'</svg>'
-);
+
+function smallAiPhoto(promptText, seedNum) {
+var q = encodeURIComponent(promptText + ', quiet travel photography, soft natural light, minimal crowd');
+return 'https://image.pollinations.ai/prompt/' + q + '?width=512&height=320&nologo=true&seed=' + (seedNum || 1);
 }
-if (theme === 'city') {
-var accentBuild = v === 2 ? '#C46D53' : '#4E6E63';
-return (
-'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
-'<rect width="600" height="260" fill="#EFECE6"/>' +
-'<circle cx="470" cy="62" r="24" fill="#E39774" opacity="0.8"/>' +
-'<rect x="65" y="110" width="75" height="120" rx="4" fill="#3B5B50"/>' +
-'<polygon points="60,110 102,76 145,110" fill="' + accentBuild + '"/>' +
-'<rect x="160" y="88" width="90" height="142" rx="4" fill="#24473B"/>' +
-'<rect x="270" y="122" width="110" height="108" rx="4" fill="#527367"/>' +
-'<polygon points="265,122 325,86 385,122" fill="#C46D53"/>' +
-'<rect x="400" y="96" width="85" height="134" rx="4" fill="#1A362D"/>' +
-'<rect x="0" y="230" width="600" height="30" fill="#D8D0C5"/>' +
-'</svg>'
-);
+
+function softTintFallback(bgHex) {
+var svg =
+'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">' +
+'<rect width="512" height="320" fill="' + (bgHex || '#EFECE6') + '"/>' +
+'</svg>';
+return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
-// budget / route theme
-return (
-'<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">' +
-'<rect width="600" height="260" fill="#EBF0EC"/>' +
-'<circle cx="130" cy="150" r="14" fill="#C46D53"/>' +
-'<circle cx="315" cy="95" r="14" fill="#274D41"/>' +
-'<circle cx="485" cy="145" r="14" fill="#C46D53"/>' +
-'<path d="M130 150 Q220 75 315 95 T485 145" fill="none" stroke="#1A362D" stroke-width="4" stroke-dasharray="10 8"/>' +
-'<polygon points="305,62 332,72 308,82" fill="#C46D53"/>' +
-'<path d="M0 212 Q180 190 360 212 T600 205 L600 260 L0 260 Z" fill="#274D41"/>' +
-'</svg>'
-);
+
+function applySmartImage(imgEl, primaryUrl, aiUrl, tintHex) {
+if (!imgEl) return;
+var softBg = softTintFallback(tintHex || '#EFECE6').replace(/'/g, '%27');
+imgEl.onerror = function () {
+if (this.dataset.stage !== 'ai' && aiUrl) {
+this.dataset.stage = 'ai';
+this.src = aiUrl;
+} else {
+this.onerror = null;
+this.dataset.stage = 'tint';
+this.src = softBg;
+}
+};
+imgEl.dataset.stage = 'photo';
+imgEl.src = primaryUrl;
 }
 
 var SECTIONS = {
@@ -859,7 +829,7 @@ id: 1,
 section: '2026',
 sectionName: 'Открытие 2026 года',
 mood: 'mountains',
-theme: 'mountains',
+tint: '#E4ECE8',
 title: 'Верхняя Сванетия и тропы вокруг Местии',
 place: 'Грузия',
 readTime: '6 мин',
@@ -871,10 +841,22 @@ body: [
 'Инфраструктура здесь заметно обновилась — появились маркированные тропы, кафе с локальной кухней и регулярные трансферы, но атмосфера горного посёлка по-прежнему сохраняется.'
  ],
 tip: 'Лучшее время для спокойных прогулок — вторая половина мая, июнь и сентябрь: в эти недели погода устойчивая, а на тропах значительно меньше групп.',
-sketches: [
-{ variant: 1, caption: 'Панорама Главного Кавказского хребта и башни Местии' },
-{ variant: 2, caption: 'Утренний радиальный выход к леднику Чалаади' },
-{ variant: 3, caption: 'Высокогорные долины на пути в Ушгули' }
+photos: [
+{
+url: smallPhoto('1464822759023-fed622ff2c3b'),
+ai: smallAiPhoto('Caucasus mountains valley stone watchtower Mestia morning', 101),
+caption: 'Горные хребты и долины для пеших маршрутов'
+},
+{
+url: smallPhoto('1454496522488-7a8e488e8606'),
+ai: smallAiPhoto('alpine mountain trail glacier valley clear sky', 102),
+caption: 'Высокогорные склоны в ясный день'
+},
+{
+url: smallPhoto('1506744038136-46273834b3fb'),
+ai: smallAiPhoto('mountain valley river pine forest calm landscape', 103),
+caption: 'Спокойный горный пейзаж и вода'
+}
  ]
 },
 {
@@ -882,7 +864,7 @@ id: 2,
 section: '2026',
 sectionName: 'Открытие 2026 года',
 mood: 'mountains',
-theme: 'mountains',
+tint: '#E7EFE8',
 title: 'Тропа Пекое в чайных холмах Шри-Ланки',
 place: 'Шри-Ланка',
 readTime: '7 мин',
@@ -894,10 +876,22 @@ body: [
 'Местные жители доброжелательны, а на финише каждого этапа легко уехать на поезде или тук-туке в небольшой бутик-отель среди плантаций.'
  ],
 tip: 'Выходите на этап в 7:00 утра: до полудня в холмах держится ясная видимость, а после обеда часто опускается облачность.',
-sketches: [
-{ variant: 2, caption: 'Зелёные террасы центрального нагорья' },
-{ variant: 1, caption: 'Утренние перевалы между Хаттоном и Хапутале' },
-{ variant: 3, caption: 'Короткие этапы с возвращением на локальном поезде' }
+photos: [
+{
+url: smallPhoto('1501785888041-af3ef285b470'),
+ai: smallAiPhoto('green tea plantations hills Sri Lanka highland trail', 201),
+caption: 'Зелёные склоны и горная дорога в холмах'
+},
+{
+url: smallPhoto('1470071459604-3b5ec3a7fe05'),
+ai: smallAiPhoto('misty green hills morning fog highland valley', 202),
+caption: 'Утренний туман над долинами'
+},
+{
+url: smallPhoto('1441974231531-c6227db76b6e'),
+ai: smallAiPhoto('footpath through lush forest hills', 203),
+caption: 'Тропа через густую растительность'
+}
  ]
 },
 {
@@ -905,7 +899,7 @@ id: 3,
 section: '2026',
 sectionName: 'Открытие 2026 года',
 mood: 'sea',
-theme: 'sea',
+tint: '#E2EEF2',
 title: 'Остров Алоннисос: сосновые бухты Северных Спорад',
 place: 'Греция',
 readTime: '5 мин',
@@ -917,10 +911,22 @@ body: [
 'Вечером жизнь сосредотачивается в старой деревне Хора на вершине холма, откуда открывается круговой обзор на Эгейское море.'
  ],
 tip: 'Для передвижения между удалёнными галечными бухтами удобнее всего арендовать скутер или компактный автомобиль в порту Патитири.',
-sketches: [
-{ variant: 1, caption: 'Тихие галечные бухты морского заповедника' },
-{ variant: 2, caption: 'Утренний берег со стороны Патитири' },
-{ variant: 3, caption: 'Вечерний свет над Эгейским морем из старой Хоры' }
+photos: [
+{
+url: smallPhoto('1507525428034-b723cf961d3e'),
+ai: smallAiPhoto('clear turquoise cove pine trees Greek island coast', 301),
+caption: 'Прозрачная вода и спокойный берег'
+},
+{
+url: smallPhoto('1519046904884-53103b34b206'),
+ai: smallAiPhoto('quiet pebble bay calm sea water', 302),
+caption: 'Тихая бухта для купания'
+},
+{
+url: smallPhoto('1473116763249-2faaef81ccda'),
+ai: smallAiPhoto('calm Aegean sea coast warm sunset light', 303),
+caption: 'Прибрежный пейзаж на закате'
+}
  ]
 },
 {
@@ -928,7 +934,7 @@ id: 4,
 section: '2027',
 sectionName: 'Места 2027 года',
 mood: 'city',
-theme: 'city',
+tint: '#E6ECEF',
 title: 'Лиепая: балтийский простор и культурная столица 2027',
 place: 'Латвия',
 readTime: '6 мин',
@@ -940,10 +946,22 @@ body: [
 'Прогулка по центру сочетает архитектуру югендстиля, тихие деревянные кварталы и исторический район Кароста на севере города.'
  ],
 tip: 'Остановитесь на 2–3 ночи, чтобы успеть осмотреть центр и провести утро на пустынном участке пляжа у северных молов.',
-sketches: [
-{ variant: 1, caption: 'Кварталы югендстиля и исторический центр' },
-{ variant: 2, caption: 'Прогулочные маршруты у Приморского парка' },
-{ variant: 3, caption: 'Спокойная городская среда у Балтийского моря' }
+photos: [
+{
+url: smallPhoto('1505142468610-359e7d316be0'),
+ai: smallAiPhoto('wide sandy Baltic beach dunes calm sea', 401),
+caption: 'Широкий берег и волны у побережья'
+},
+{
+url: smallPhoto('1513635269975-59663e0ac1ad'),
+ai: smallAiPhoto('quiet coastal town historic buildings trees', 402),
+caption: 'Городская архитектура и спокойные улицы'
+},
+{
+url: smallPhoto('1476514525535-07fb3b4ae5f1'),
+ai: smallAiPhoto('coastal park path trees near sea', 403),
+caption: 'Природные просторы и прогулочные маршруты'
+}
  ]
 },
 {
@@ -951,7 +969,7 @@ id: 5,
 section: '2027',
 sectionName: 'Места 2027 года',
 mood: 'sea',
-theme: 'sea',
+tint: '#F2E8E1',
 title: 'Пунта-дель-Дьябло: дюны и океан в департаменте Роча',
 place: 'Уругвай',
 readTime: '6 мин',
@@ -963,10 +981,22 @@ body: [
 'Уругвай стабильно входит в число самых спокойных стран Южной Америки, что делает самостоятельные поездки по побережью максимально предсказуемыми.'
  ],
 tip: 'Выбирайте февраль или март: океан уже хорошо прогрет, а пиковый январский поток местных отпускников идёт на спад.',
-sketches: [
-{ variant: 3, caption: 'Просторный берег Атлантики в Пунта-дель-Дьябло' },
-{ variant: 1, caption: 'Бухты национального парка Санта-Тереза' },
-{ variant: 2, caption: 'Утренний прибой без плотной застройки' }
+photos: [
+{
+url: smallPhoto('1500375592092-40eb2168fd21'),
+ai: smallAiPhoto('Atlantic ocean beach sand dunes small wooden houses', 501),
+caption: 'Океанский прибой и песчаный берег'
+},
+{
+url: smallPhoto('1469474968028-56623f02e42e'),
+ai: smallAiPhoto('coastal forest nature park path ocean breeze', 502),
+caption: 'Природные ландшафты и свет в долинах'
+},
+{
+url: smallPhoto('1507525428034-b723cf961d3e'),
+ai: smallAiPhoto('wide uncrowded sandy beach ocean waves', 503),
+caption: 'Просторная береговая линия'
+}
  ]
 },
 {
@@ -974,7 +1004,7 @@ id: 6,
 section: '2027',
 sectionName: 'Места 2027 года',
 mood: 'mountains',
-theme: 'mountains',
+tint: '#E8EEE8',
 title: 'Аджлун и Умм-Кайс: дубовые леса севера Иордании',
 place: 'Иордания',
 readTime: '6 мин',
@@ -986,10 +1016,22 @@ body: [
 'Туристический поток здесь в разы ниже, чем в Петре, поэтому осмотр памятников проходит в спокойном темпе.'
  ],
 tip: 'Совместите поездку на север с посещением Джераша по пути из Аммана — вся петля занимает один-два неспешных дня.',
-sketches: [
-{ variant: 2, caption: 'Зелёные холмы и тропы заповедника Аджлун' },
-{ variant: 3, caption: 'Смотровые террасы древнего Умм-Кайса' },
-{ variant: 1, caption: 'Спокойный маршрут по северу страны' }
+photos: [
+{
+url: smallPhoto('1441974231531-c6227db76b6e'),
+ai: smallAiPhoto('oak forest hills northern Jordan nature reserve', 601),
+caption: 'Лесные тропы в северных горах'
+},
+{
+url: smallPhoto('1469474968028-56623f02e42e'),
+ai: smallAiPhoto('ancient stone ruins overlooking green valley sunset', 602),
+caption: 'Панорама долины на закате'
+},
+{
+url: smallPhoto('1470071459604-3b5ec3a7fe05'),
+ai: smallAiPhoto('rolling green hills morning light calm landscape', 603),
+caption: 'Утренние склоны и воздух в холмах'
+}
  ]
 },
 {
@@ -997,7 +1039,7 @@ id: 7,
 section: 'city',
 sectionName: 'Городской туризм',
 mood: 'city',
-theme: 'city',
+tint: '#EFECE6',
 title: 'Колония-дель-Сакраменто и Монтевидео: неспешный ритм Ла-Платы',
 place: 'Уругвай',
 readTime: '6 мин',
@@ -1009,10 +1051,22 @@ body: [
 'Оба города легко исследовать пешком без ощущения суеты мегаполиса.'
  ],
 tip: 'Останьтесь в Колонии на ночь: после ухода дневных паромов из Буэнос-Айреса исторический центр становится почти пустым.',
-sketches: [
-{ variant: 2, caption: 'Исторический квартал Колонии-дель-Сакраменто' },
-{ variant: 1, caption: 'Пешеходная набережная рамбла в Монтевидео' },
-{ variant: 3, caption: 'Уютные жилые кварталы у воды' }
+photos: [
+{
+url: smallPhoto('1513635269975-59663e0ac1ad'),
+ai: smallAiPhoto('cobblestone colonial street old trees calm afternoon', 701),
+caption: 'Исторические кварталы и прогулочные улицы'
+},
+{
+url: smallPhoto('1476514525535-07fb3b4ae5f1'),
+ai: smallAiPhoto('city waterfront promenade wide river sunset', 702),
+caption: 'Вид на водную гладь и набережную'
+},
+{
+url: smallPhoto('1473116763249-2faaef81ccda'),
+ai: smallAiPhoto('quiet old town lane warm evening light', 703),
+caption: 'Вечерний свет у воды'
+}
  ]
 },
 {
@@ -1020,7 +1074,7 @@ id: 8,
 section: 'city',
 sectionName: 'Городской туризм',
 mood: 'city',
-theme: 'city',
+tint: '#E4ECEE',
 title: 'Уайтхорс: компактный северный город у реки Юкон',
 place: 'Канада',
 readTime: '5 мин',
@@ -1032,10 +1086,22 @@ body: [
 'Даже в летний сезон здесь нет плотных туристических очередей.'
  ],
 tip: 'Планируйте поездку с июня по начало сентября для пеших прогулок либо в марте, чтобы увидеть северное сияние при комфортной длине светового дня.',
-sketches: [
-{ variant: 3, caption: 'Компактный центр Уайтхорса у реки Юкон' },
-{ variant: 1, caption: 'Выход из города к каньону Майлз' },
-{ variant: 2, caption: 'Спокойный ритм северной столицы' }
+photos: [
+{
+url: smallPhoto('1476514525535-07fb3b4ae5f1'),
+ai: smallAiPhoto('turquoise river pine forest Whitehorse Yukon town', 801),
+caption: 'Река и северные берега рядом с городом'
+},
+{
+url: smallPhoto('1464822759023-fed622ff2c3b'),
+ai: smallAiPhoto('northern forest trail river canyon calm nature', 802),
+caption: 'Хребты и северная природа'
+},
+{
+url: smallPhoto('1506744038136-46273834b3fb'),
+ai: smallAiPhoto('still northern river surrounded by evergreen trees', 803),
+caption: 'Спокойная вода в окружении леса'
+}
  ]
 },
 {
@@ -1043,7 +1109,7 @@ id: 9,
 section: 'city',
 sectionName: 'Городской туризм',
 mood: 'budget',
-theme: 'city',
+tint: '#E6ECE8',
 title: 'Чэнду и Чунцин: парки, чайные дома и многоуровневая архитектура',
 place: 'Китай',
 readTime: '7 мин',
@@ -1055,10 +1121,22 @@ body: [
 'При обилии кварталов легко уйти на пару улиц в сторону от популярных точек и оказаться в тихом зелёном районе.'
  ],
 tip: 'Установите заранее приложение Alipay с привязанной зарубежной картой или пополнением — оно заменяет и проездной в метро, и оплату в кафе.',
-sketches: [
-{ variant: 1, caption: 'Чайные дома и тенистые парки Чэнду' },
-{ variant: 2, caption: 'Многоуровневая застройка холмистого Чунцина' },
-{ variant: 3, caption: 'Удобная связка скоростным поездом за 1.5 часа' }
+photos: [
+{
+url: smallPhoto('1513635269975-59663e0ac1ad'),
+ai: smallAiPhoto('Chengdu city park bamboo trees calm tea garden', 901),
+caption: 'Чайные дома и тенистые парки Чэнду'
+},
+{
+url: smallPhoto('1501785888041-af3ef285b470'),
+ai: smallAiPhoto('Chongqing hilly river confluence misty morning', 902),
+caption: 'Многоуровневая застройка холмистого Чунцина'
+},
+{
+url: smallPhoto('1441974231531-c6227db76b6e'),
+ai: smallAiPhoto('quiet park walkway shaded by green trees', 903),
+caption: 'Тенистые аллеи в парках'
+}
  ]
 },
 {
@@ -1066,7 +1144,7 @@ id: 10,
 section: 'beach',
 sectionName: 'Пляжный туризм',
 mood: 'sea',
-theme: 'sea',
+tint: '#E3EEF2',
 title: 'Бэйдайхэ: сосновый берег Бохайского залива',
 place: 'Китай',
 readTime: '5 мин',
@@ -1078,10 +1156,22 @@ body: [
 'Высокий уровень порядка и развитая железнодорожная сеть делают поездку простой и понятной.'
  ],
 tip: 'Избегайте пиковых выходных в июле–августе и выбирайте сентябрь: море остаётся тёплым, а пляжи становятся просторными.',
-sketches: [
-{ variant: 2, caption: 'Пологий песчаный берег Бохайского залива' },
-{ variant: 1, caption: 'Прогулочные аллеи в тени сосновых рощ' },
-{ variant: 3, caption: 'Бархатный сезон у моря в сентябре' }
+photos: [
+{
+url: smallPhoto('1507525428034-b723cf961d3e'),
+ai: smallAiPhoto('sandy bay coast pine trees calm sea water', 1001),
+caption: 'Песчаный берег и спокойное море'
+},
+{
+url: smallPhoto('1519046904884-53103b34b206'),
+ai: smallAiPhoto('quiet coastal promenade morning light gentle waves', 1002),
+caption: 'Утренний отдых у воды'
+},
+{
+url: smallPhoto('1505142468610-359e7d316be0'),
+ai: smallAiPhoto('wide beach shoreline peaceful sea horizon', 1003),
+caption: 'Прибрежные волны и простор'
+}
  ]
 },
 {
@@ -1089,7 +1179,7 @@ id: 11,
 section: 'beach',
 sectionName: 'Пляжный туризм',
 mood: 'sea',
-theme: 'sea',
+tint: '#E4EFEA',
 title: 'Полуостров Сон Тра и тихие пляжи к югу от Дананга',
 place: 'Вьетнам',
 readTime: '6 мин',
@@ -1101,10 +1191,22 @@ body: [
 'При этом вся городская инфраструктура, свежие морепродукты и аэропорт остаются в 15–20 минутах езды.'
  ],
 tip: 'Оптимальный сезон для центрального Вьетнама — с февраля по август, когда на побережье стоит сухая солнечная погода и спокойное море.',
-sketches: [
-{ variant: 1, caption: 'Зелёные склоны полуострова Сон Тра' },
-{ variant: 3, caption: 'Широкая полоса песка к югу от города' },
-{ variant: 2, caption: 'Спокойные утренние бухты в сухой сезон' }
+photos: [
+{
+url: smallPhoto('1519046904884-53103b34b206'),
+ai: smallAiPhoto('Son Tra peninsula green hills quiet sandy beach Vietnam', 1101),
+caption: 'Зелёные склоны полуострова Сон Тра'
+},
+{
+url: smallPhoto('1473116763249-2faaef81ccda'),
+ai: smallAiPhoto('wide sandy beach calm water soft morning light', 1102),
+caption: 'Широкая полоса песка к югу от города'
+},
+{
+url: smallPhoto('1501785888041-af3ef285b470'),
+ai: smallAiPhoto('coastal green ridge overlooking calm bay', 1103),
+caption: 'Спокойные утренние бухты в сухой сезон'
+}
  ]
 },
 {
@@ -1112,7 +1214,7 @@ id: 12,
 section: 'beach',
 sectionName: 'Пляжный туризм',
 mood: 'sea',
-theme: 'sea',
+tint: '#EFE9E2',
 title: 'Пляжи департамента Роча: Ла-Педрера и Кабо-Полонио',
 place: 'Уругвай',
 readTime: '6 мин',
@@ -1124,10 +1226,22 @@ body: [
 'Соседняя Ла-Педрера предлагает уютные небольшие отели и скалистый берег с отличным обзором океана.'
  ],
 tip: 'Возьмите ветровку даже летом: свежий океанский бриз делает вечера прохладными.',
-sketches: [
-{ variant: 3, caption: 'Дюны и заповедный берег Кабо-Полонио' },
-{ variant: 2, caption: 'Скалистые мысы Ла-Педреры' },
-{ variant: 1, caption: 'Открытое побережье без транзитных дорог' }
+photos: [
+{
+url: smallPhoto('1500375592092-40eb2168fd21'),
+ai: smallAiPhoto('sand dunes rocky headland quiet ocean coast', 1201),
+caption: 'Дюны и заповедный берег Кабо-Полонио'
+},
+{
+url: smallPhoto('1505142468610-359e7d316be0'),
+ai: smallAiPhoto('rocky coast ocean waves calm horizon', 1202),
+caption: 'Скалистые мысы Ла-Педреры'
+},
+{
+url: smallPhoto('1469474968028-56623f02e42e'),
+ai: smallAiPhoto('open coastline dunes natural daylight', 1203),
+caption: 'Открытое побережье без транзитных дорог'
+}
  ]
 },
 {
@@ -1135,7 +1249,7 @@ id: 13,
 section: 'budget',
 sectionName: 'Бюджетный туризм из России сегодня',
 mood: 'budget',
-theme: 'budget',
+tint: '#E8EEE9',
 title: 'Куда и как бюджетно слетать из России: страны, стыковки и лайфхаки',
 place: 'Узбекистан • Армения • Грузия • Вьетнам • Китай',
 readTime: '8 мин',
@@ -1147,10 +1261,22 @@ body: [
 'Чтобы снизить итоговый бюджет на 25–35%, планируйте вылет в будние дни, избегайте пиковых дат и комбинируйте перелёт с внутренними поездами или автобусами.'
  ],
 tip: 'Перед поездкой проверьте актуальные правила въезда, способы оплаты на месте и сравнивайте цены на проживание сразу на нескольких площадках.',
-sketches: [
-{ variant: 1, caption: 'Короткие перелёты в Узбекистан, Армению и Грузию' },
-{ variant: 2, caption: 'Выгодные стыковочные маршруты в Китай и Вьетнам' },
-{ variant: 3, caption: 'Экономия за счёт вылетов в будни и локального транспорта' }
+photos: [
+{
+url: smallPhoto('1476514525535-07fb3b4ae5f1'),
+ai: smallAiPhoto('travel notebook map train station morning light', 1301),
+caption: 'Короткие перелёты в Узбекистан, Армению и Грузию'
+},
+{
+url: smallPhoto('1506744038136-46273834b3fb'),
+ai: smallAiPhoto('scenic valley road affordable travel route', 1302),
+caption: 'Выгодные стыковочные маршруты в Китай и Вьетнам'
+},
+{
+url: smallPhoto('1513635269975-59663e0ac1ad'),
+ai: smallAiPhoto('quiet street cafe budget travel city walk', 1303),
+caption: 'Экономия за счёт вылетов в будни и локального транспорта'
+}
  ]
 }
 ];
@@ -1167,6 +1293,14 @@ var articleView = document.getElementById('articleView');
 var gridEl = document.getElementById('articlesGrid');
 var searchInput = document.getElementById('searchInput');
 
+var heroPhotoEl = document.getElementById('heroPhoto');
+applySmartImage(
+heroPhotoEl,
+smallPhoto('1464822759023-fed622ff2c3b'),
+smallAiPhoto('quiet mountain valley trail sunrise peaceful travel', 77),
+'#E4ECE8'
+);
+
 function syncActiveButtons() {
 document.querySelectorAll('#topNav .nav-btn').forEach(function (btn) {
 btn.classList.toggle('active', btn.getAttribute('data-sec') === state.section);
@@ -1176,6 +1310,18 @@ card.classList.toggle('active', card.getAttribute('data-sec') === state.section)
 });
 document.querySelectorAll('#moodFilters .mood-pill').forEach(function (pill) {
 pill.classList.toggle('active', pill.getAttribute('data-mood') === state.mood);
+});
+}
+
+function bindDynamicSmartImages(container) {
+if (!container) return;
+container.querySelectorAll('img[data-primary]').forEach(function (img) {
+applySmartImage(
+img,
+img.getAttribute('data-primary'),
+img.getAttribute('data-ai'),
+img.getAttribute('data-tint')
+);
 });
 }
 
@@ -1216,10 +1362,14 @@ return;
 }
 
 gridEl.innerHTML = filtered.map(function (art) {
+var mainPh = art.photos[0];
 return (
 '<article class="card">' +
-'<div class="card-art" data-open-id="' + art.id + '">' +
-getThemeSvg(art.theme, 1) +
+'<div class="card-photo-wrap" data-open-id="' + art.id + '">' +
+'<img src="" alt="' + art.title.replace(/"/g, '"') + '" loading="lazy" ' +
+'data-primary="' + mainPh.url + '" ' +
+'data-ai="' + mainPh.ai + '" ' +
+'data-tint="' + art.tint + '" />' +
 '<span class="card-tag">' + art.sectionName + '</span>' +
 '</div>' +
 '<div class="card-body">' +
@@ -1236,6 +1386,8 @@ getThemeSvg(art.theme, 1) +
 '</article>'
 );
 }).join('');
+
+bindDynamicSmartImages(gridEl);
 }
 
 function openArticle(articleId, pushHash) {
@@ -1269,7 +1421,9 @@ document.getElementById('artStats').innerHTML =
 '<span><strong>Безопасность:</strong> ' + art.safety + '</span>' +
 '<span><strong>Время чтения:</strong> ' + art.readTime + '</span>';
 
-document.getElementById('artHeroIllustration').innerHTML = getThemeSvg(art.theme, 1);
+var heroImg = document.getElementById('artHeroPhoto');
+heroImg.alt = art.title;
+applySmartImage(heroImg, art.photos[0].url, art.photos[0].ai, art.tint);
 
 document.getElementById('artBody').innerHTML = art.body.map(function (p) {
 return '<p>' + p + '</p>';
@@ -1277,14 +1431,19 @@ return '<p>' + p + '</p>';
 
 document.getElementById('artTipText').textContent = art.tip;
 
-document.getElementById('artSketches').innerHTML = art.sketches.map(function (sk) {
+var galleryEl = document.getElementById('artGallery');
+galleryEl.innerHTML = art.photos.map(function (phItem) {
 return (
-'<div class="sketch-card">' +
-getThemeSvg(art.theme, sk.variant) +
-'<div class="sketch-caption">' + sk.caption + '</div>' +
+'<div class="gallery-card">' +
+'<img src="" alt="' + phItem.caption.replace(/"/g, '"') + '" loading="lazy" ' +
+'data-primary="' + phItem.url + '" ' +
+'data-ai="' + phItem.ai + '" ' +
+'data-tint="' + art.tint + '" />' +
+'<div class="gallery-caption">' + phItem.caption + '</div>' +
 '</div>'
 );
 }).join('');
+bindDynamicSmartImages(galleryEl);
 
 var prevBtn = document.getElementById('prevArtBtn');
 prevBtn.setAttribute('data-open-id', prevArt.id);
@@ -1334,7 +1493,6 @@ document.getElementById('chkProgress').style.width = pct + '%';
 document.getElementById('chkStatus').textContent = 'Готово ' + done + ' из ' + boxes.length + ' пунктов';
 }
 
-// Navigation & Buttons
 document.getElementById('topNav').addEventListener('click', function (e) {
 var btn = e.target.closest('.nav-btn');
 if (!btn) return;
@@ -1396,7 +1554,6 @@ showCatalog(state.section);
 document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
 document.getElementById('showAllBtn').addEventListener('click', resetAllFilters);
 
-// Article view buttons
 document.getElementById('crumbHomeBtn').addEventListener('click', function () {
 resetAllFilters();
 window.scrollTo(0, 0);
@@ -1421,7 +1578,6 @@ document.getElementById('nextArtBtn').addEventListener('click', function () {
 openArticle(this.getAttribute('data-open-id'), true);
 });
 
-// Calculator & Checklist
 document.getElementById('destSelect').addEventListener('change', recalcBudget);
 document.getElementById('daysInput').addEventListener('input', recalcBudget);
 document.getElementById('resetCalcBtn').addEventListener('click', function () {
