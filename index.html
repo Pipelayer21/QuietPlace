@@ -171,7 +171,7 @@ margin-bottom: 24px;
 /* Cards Grid */
 .articles-grid {
 display: grid;
-grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 gap: 22px;
 margin-bottom: 48px;
 }
@@ -188,7 +188,7 @@ flex-direction: column;
 .card-link-cover {
 display: block;
 position: relative;
-height: 205px;
+height: 190px;
 background: var(--surface-alt);
 text-decoration: none;
 }
@@ -284,7 +284,7 @@ border-bottom: 1px solid var(--border);
 
 .article-hero-img {
 width: 100%;
-max-height: 440px;
+max-height: 360px;
 object-fit: cover;
 border-radius: var(--radius);
 margin-bottom: 24px;
@@ -314,7 +314,7 @@ margin: 22px 0;
 
 .article-gallery {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 gap: 16px;
 margin-top: 24px;
 }
@@ -326,7 +326,7 @@ overflow: hidden;
 }
 .article-gallery img {
 width: 100%;
-height: 190px;
+height: 165px;
 object-fit: cover;
 display: block;
 }
@@ -381,3 +381,68 @@ color: var(--primary);
 
 footer {
 border-top: 1px solid var(--border);
+padding: 24px 0;
+color: var(--muted);
+font-size: 0.85rem;
+}
+.footer-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<a href="#home" class="brand">
+<span class="brand-title">ТИХИЙ ГОРИЗОНТ</span>
+<span class="brand-sub">Малолюдные и безопасные путешествия</span>
+</a>
+<nav class="nav-links" aria-label="Разделы сайта" id="topNav">
+<a href="#home" class="nav-link active" data-sec="all">Все статьи (13)</a>
+<a href="#section-2026" class="nav-link" data-sec="2026">Открытие 2026</a>
+<a href="#section-2027" class="nav-link" data-sec="2027">Места 2027</a>
+<a href="#section-city" class="nav-link" data-sec="city">Городской туризм</a>
+<a href="#section-beach" class="nav-link" data-sec="beach">Пляжный туризм</a>
+<a href="#section-budget" class="nav-link" data-sec="budget">Бюджет из РФ</a>
+</nav>
+</div>
+</header>
+
+<!-- СТРАНИЦА КАТАЛОГА И РАЗДЕЛОВ -->
+<main id="catalogView" class="container">
+<section class="hero">
+<span class="hero-badge">Многостраничный путеводитель • Спокойные маршруты • Высокая безопасность</span>
+<h1>Направления, где туризм только набирает силу</h1>
+<p>Выберите раздел в меню или нажмите на любую карточку — каждая статья открывается на отдельной странице с подробным разбором маршрута, фотографиями и практическими советами.</p>
+<a href="#article-1" class="btn-primary">Открыть первую статью</a>
+</section>
+
+<section class="toolbar">
+<div class="search-wrap">
+<input type="search" id="searchInput" class="search-input" placeholder="Поиск по стране, городу или названию..." />
+<a href="#home" class="btn-secondary" id="clearSearchLink">Сбросить</a>
+</div>
+<a href="#budgetCalc" class="btn-secondary">Калькулятор бюджета из РФ</a>
+</section>
+
+<section class="section-banner">
+<h2 id="bannerTitle">Все материалы журнала (13)</h2>
+<p id="bannerDesc">Полный каталог статей по пяти направлениям.</p>
+</section>
+
+<section class="articles-grid" id="articlesGrid"></section>
+
+<section class="budget-box" id="budgetCalc">
+<h2 style="font-size:1.35rem;color:var(--primary);">Быстрый расчёт поездки из России</h2>
+<div class="budget-grid">
+<div>
+<label for="destSelect">Направление</label>
+<select id="destSelect">
+<option value="4500" data-flight="24000">Узбекистан (Ташкент / Самарканд)</option>
+<option value="5200" data-flight="32000">Грузия / Армения</option>
+<option value="6100" data-flight="52000">Вьетнам (Дананг / Сон Тра)</option>
+<option value="6400" data
